@@ -1,5 +1,110 @@
+import { Link } from "react-router-dom";
+
+import { useState } from "react";
 function Header() {
-  return <></>;
+  const [menuOpen, setMenuOpen] = useState(false);
+  return (
+    <>
+      <header className=" h-30  fixed top-0 left-0 w-full z-50 bg-white/40  border-b border-white/30 flex items-center md:justify-around justify-between px-12.5 md:px-0  ">
+        <img src="logo_georgia2.png" alt="" className="w-20 h-22.5" />
+        <div className="flex items-center justify-between">
+          <nav className=" lg:gap-10 gap-7.5   hidden md:flex text-[15px] lg:text-[17px] font-medium text-black ">
+            <Link to={"/"}>Home</Link>
+            <Link to={"/about-us"}>About Us</Link>
+            <Link to={"/tour-packages"}>Tour Packages</Link>
+            <Link to={"/contact-us"}>Contact Us</Link>
+          </nav>
+          <button
+            className="md:hidden order-2 md:order-0 ml-3"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 640 640"
+              className="w-8 h-8  "
+            >
+              <path d="M96 160C96 142.3 110.3 128 128 128L512 128C529.7 128 544 142.3 544 160C544 177.7 529.7 192 512 192L128 192C110.3 192 96 177.7 96 160zM96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320zM544 480C544 497.7 529.7 512 512 512L128 512C110.3 512 96 497.7 96 480C96 462.3 110.3 448 128 448L512 448C529.7 448 544 462.3 544 480z" />
+            </svg>
+          </button>
+          <div className="flex order-1 md:order-0 lg:ml-41.75 md:ml-15 text-[15px] lg:text-[17px] font-medium text-black">
+            <button className="flex items-center ">
+              Eng
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g opacity="0.6">
+                  <path
+                    d="M15.4168 7.2915L10.0002 12.7082L4.5835 7.2915"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke="black"
+                  />
+                </g>
+              </svg>
+            </button>
+            <div className="hidden md:flex items-center ">
+              <button className="w-19.25 h-11.75 ml-2.5">Login</button>
+              <button className="lg:w-42 w-27.5 bg-[#FA8B02] lg:h-11.75 h-9.5 rounded-[50px] text-[15px] lg:text-[17px] text-white font-medium ml-2.5">
+                Sign Up
+              </button>
+            </div>
+          </div>
+          {menuOpen && (
+            <nav className="absolute top-full right-0 w-full bg-white/40 shadow-lg flex flex-col  items-center   md:hidden font-medium text-black text-[16px] ">
+              <Link
+                to="/"
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-white/30 w-full text-center h-12.5 flex justify-center items-center"
+              >
+                Home
+              </Link>
+              <Link
+                to="/about-us"
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-white/30 w-full text-center h-12.5 flex justify-center items-center"
+              >
+                About Us
+              </Link>
+              <Link
+                to="/tour-packages"
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-white/30 w-full text-center h-12.5 flex justify-center items-center"
+              >
+                Tour Packages
+              </Link>
+              <Link
+                to="/contact-us"
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-white/30 w-full text-center h-12.5 flex justify-center items-center"
+              >
+                Contact Us
+              </Link>
+              <div className="flex gap-13 h-17.5 items-center">
+                <button
+                  onClick={() => setMenuOpen(false)}
+                  className=" w-25 bg-white h-10 rounded-[50px] text-[16px] text-black font-medium"
+                >
+                  Login
+                </button>
+
+                <button
+                  onClick={() => setMenuOpen(false)}
+                  className="w-25 bg-[#FA8B02] h-10 rounded-[50px] text-[16px] text-white font-medium"
+                >
+                  Sign Up
+                </button>
+              </div>
+            </nav>
+          )}
+        </div>
+      </header>
+    </>
+  );
 }
 
 export default Header;

@@ -1,6 +1,6 @@
 import SearchForm from "../components/SearchForm";
 import PopularTours from "../components/PopularTours";
-
+import InfoSection from "../components/InfoSection";
 function Home() {
   return (
     <main className="relative">
@@ -18,6 +18,9 @@ function Home() {
 
       <div className="bg-white">
         <PopularTours />
+      </div>
+      <div>
+        <InfoSection></InfoSection>
       </div>
     </main>
   );

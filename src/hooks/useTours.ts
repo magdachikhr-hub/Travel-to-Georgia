@@ -12,7 +12,9 @@ export function useTours() {
     async function load() {
       const { data, error } = await supabase
         .from("tours")
-        .select("id, name, days, max_people")
+        .select(
+          "id, name, description, price, currency, days, duration_hours, max_people, image_url",
+        )
         .order("name");
 
       if (cancelled) return;

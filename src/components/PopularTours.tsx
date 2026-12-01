@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import useTours from "../hooks/useTours";
 import type { Tour } from "../types/tours";
+import CarouselArrows from "./common/CarouselArrows";
 
 function formatDays(days: string[]): string {
   if (days.length === 0) return "To be decided";
@@ -114,49 +115,12 @@ function PopularTours() {
           Explore Our Popular Destinations
         </h2>
 
-        <div className="flex gap-3">
-          <button
-            type="button"
-            onClick={() => scrollRow("left")}
-            disabled={!canGoBack}
-            aria-label="Previous tours"
-            className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border-0 bg-[#f7900a] text-white disabled:cursor-not-allowed disabled:bg-[#e6e6e6] disabled:text-[#8a8a8a]"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m15 6-6 6 6 6" />
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollRow("right")}
-            disabled={!canGoForward}
-            aria-label="Next tours"
-            className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border-0 bg-[#f7900a] text-white disabled:cursor-not-allowed disabled:bg-[#e6e6e6] disabled:text-[#8a8a8a]"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m9 6 6 6-6 6" />
-            </svg>
-          </button>
-        </div>
+        <CarouselArrows
+          onPrev={() => scrollRow("left")}
+          onNext={() => scrollRow("right")}
+          canGoBack={canGoBack}
+          canGoForward={canGoForward}
+        />
       </div>
 
       <div

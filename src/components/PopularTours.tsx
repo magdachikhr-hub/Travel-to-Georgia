@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useTours } from "../hooks/useTours";
+import useTours from "../hooks/useTours";
 import type { Tour } from "../types/tours";
 
 function formatDays(days: string[]): string {

@@ -1,34 +1,37 @@
-import { useEffect, useState } from "react";
 import { supabase } from "../components/lib/supabaseClient";
+import { useState, useEffect } from "react";
 import type { Tour } from "../types/tours";
 
-export function useTours() {
+function UseTours() {
   const [tours, setTours] = useState<Tour[]>([]);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    let cancelled = false;
-    async function load() {
-      const { data, error } = await supabase
-        .from("tours")
-        .select(
-          "id, name, description, price, currency, days, duration_hours, max_people, image_url",
-        )
-        .order("name");
+    async function getTours() {
+      try {
+        const { data, error } = await supabase
+          .from("tours")
+          .select(
+            "id, name, description, price, currency, days, duration_hours, max_people, image_url",
+          )
+          .order("name");
 
-      if (cancelled) return;
-      if (error) {
-        setError(error.message);
-      } else {
-        setTours(data ?? []);
+        if (error) {
+          throw error;
+        }
+        if (!data) return;
+        setTours(data);
+      } catch (error) {
+        setError("Something went wrong");
+      } finally {
         setLoading(false);
       }
     }
-    load();
-    return () => {
-      cancelled = true;
-    };
+    getTours();
   }, []);
-  return { tours, loading, error };
+
+  return { tours, error, loading };
 }
+
+export default UseTours;

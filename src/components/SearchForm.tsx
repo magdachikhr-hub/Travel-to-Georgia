@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useTours } from "../hooks/useTours";
+import useTours from "../hooks/useTours";
 
 type FieldName = "tour" | "people" | "date";
 

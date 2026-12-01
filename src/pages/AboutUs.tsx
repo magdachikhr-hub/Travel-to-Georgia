@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Reviews from "../components/Reviews";
 
 const companyHighlights = [
   { value: "20+", label: "Years", label2: "Experience" },
@@ -352,6 +353,7 @@ function AboutUs() {
           </div>
         </div>
       </section>
+      <Reviews></Reviews>
     </main>
   );
 }

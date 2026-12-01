@@ -3,6 +3,8 @@ import PopularTours from "../components/PopularTours";
 import InfoSection from "../components/InfoSection";
 import Services from "../components/Services";
 import FAQ from "../components/FAQ";
+import Reviews from "../components/Reviews";
+
 function Home() {
   return (
     <main className="relative">
@@ -29,6 +31,9 @@ function Home() {
       </div>
       <div>
         <FAQ></FAQ>
+      </div>
+      <div>
+        <Reviews></Reviews>
       </div>
     </main>
   );

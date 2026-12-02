@@ -6,10 +6,12 @@ import AboutUs from "./pages/AboutUs.tsx";
 import TourPackages from "./pages/TourPackages.tsx";
 import ContactUs from "./pages/ContactUs.tsx";
 import Footer from "./components/Footer.tsx";
+import ScrollToTop from "./components/ScrollToTop.tsx";
 
 function App() {
   return (
     <>
+      <ScrollToTop></ScrollToTop>
       <Header />
 
       <Routes>

@@ -55,32 +55,32 @@ function Header() {
             </div>
           </div>
           {menuOpen && (
-            <nav className="absolute top-full right-0 w-full bg-white/40 shadow-lg flex flex-col  items-center   md:hidden font-medium text-black text-[16px] ">
+            <nav className="absolute top-full right-0 w-full bg-white/40 shadow-lg flex flex-col  items-center   md:hidden font-medium text-black text-[16px] backdrop-blur-md ">
               <Link
                 to="/"
                 onClick={() => setMenuOpen(false)}
-                className="border-b border-white/30 w-full text-center h-12.5 flex justify-center items-center"
+                className="border-b border-white/50 w-full text-center h-12.5 flex justify-center items-center"
               >
                 Home
               </Link>
               <Link
                 to="/about-us"
                 onClick={() => setMenuOpen(false)}
-                className="border-b border-white/30 w-full text-center h-12.5 flex justify-center items-center"
+                className="border-b border-white/50 w-full text-center h-12.5 flex justify-center items-center"
               >
                 About Us
               </Link>
               <Link
                 to="/tour-packages"
                 onClick={() => setMenuOpen(false)}
-                className="border-b border-white/30 w-full text-center h-12.5 flex justify-center items-center"
+                className="border-b border-white/50 w-full text-center h-12.5 flex justify-center items-center"
               >
                 Tour Packages
               </Link>
               <Link
                 to="/contact-us"
                 onClick={() => setMenuOpen(false)}
-                className="border-b border-white/30 w-full text-center h-12.5 flex justify-center items-center"
+                className="border-b border-white/50 w-full text-center h-12.5 flex justify-center items-center"
               >
                 Contact Us
               </Link>

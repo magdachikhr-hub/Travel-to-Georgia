@@ -52,7 +52,7 @@ function Reviews() {
   };
 
   return (
-    <section className="mx-auto md:my-32 my-25 max-w-295 px-7.5">
+    <section className="mx-auto md:my-37 my-25 max-w-295 px-7.5">
       <div className="mb-12 flex items-center justify-between">
         <h2 className="text-[22px] font-bold text-[#333333] md:text-[28px]">
           Happy Customers Says

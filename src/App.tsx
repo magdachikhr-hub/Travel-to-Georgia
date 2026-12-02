@@ -5,6 +5,8 @@ import Home from "./pages/Home.tsx";
 import AboutUs from "./pages/AboutUs.tsx";
 import TourPackages from "./pages/TourPackages.tsx";
 import ContactUs from "./pages/ContactUs.tsx";
+import Footer from "./components/Footer.tsx";
+
 function App() {
   return (
     <>
@@ -19,6 +21,7 @@ function App() {
         ></Route>
         <Route path="/contact-us" element={<ContactUs></ContactUs>}></Route>
       </Routes>
+      <Footer />
     </>
   );
 }

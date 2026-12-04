@@ -4,15 +4,10 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { signUpSchema, type SignUpFormData } from "../../schema/signUpSchema";
 import { supabase } from "../lib/supabaseClient";
 
-type SignUpProps = {
+interface SignUpProps {
   onClose: () => void;
   onLoginClick?: () => void;
-};
-
-const inputClass =
-  "w-full h-9.5 border border-[#E5E5E5] rounded-lg px-4 text-[13px] text-black outline-none placeholder:text-[#9A9A9A] focus:border-[#FA8B02]";
-const labelClass = "block mb-1.5 text-[14px] text-[#555555]";
-const errorClass = "mt-1 text-[12px] text-red-500";
+}
 
 function SignUp({ onClose, onLoginClick }: SignUpProps) {
   const [showPassword, setShowPassword] = useState(false);
@@ -96,7 +91,10 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
 
           <form onSubmit={handleSubmit(onSubmit)} noValidate>
             <div className="mb-4">
-              <label htmlFor="fullName" className={labelClass}>
+              <label
+                htmlFor="fullName"
+                className="block mb-1.5 text-[14px] text-[#555555]"
+              >
                 Name and Surname
               </label>
               <input
@@ -104,16 +102,21 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
                 type="text"
                 autoComplete="name"
                 placeholder="Enter your name and surname"
-                className={inputClass}
+                className="w-full h-9.5 border border-[#E5E5E5] rounded-lg px-4 text-[13px] text-black outline-none placeholder:text-[#9A9A9A] focus:border-[#FA8B02]"
                 {...register("fullName")}
               />
               {errors.fullName && (
-                <p className={errorClass}>{errors.fullName.message}</p>
+                <p className="mt-1 text-[12px] text-red-500">
+                  {errors.fullName.message}
+                </p>
               )}
             </div>
 
             <div className="mb-4">
-              <label htmlFor="email" className={labelClass}>
+              <label
+                htmlFor="email"
+                className="block mb-1.5 text-[14px] text-[#555555]"
+              >
                 Email Address
               </label>
               <input
@@ -121,16 +124,21 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
                 type="email"
                 autoComplete="email"
                 placeholder="Enter your email address"
-                className={inputClass}
+                className="w-full h-9.5 border border-[#E5E5E5] rounded-lg px-4 text-[13px] text-black outline-none placeholder:text-[#9A9A9A] focus:border-[#FA8B02]"
                 {...register("email")}
               />
               {errors.email && (
-                <p className={errorClass}>{errors.email.message}</p>
+                <p className="mt-1 text-[12px] text-red-500">
+                  {errors.email.message}
+                </p>
               )}
             </div>
 
             <div className="mb-3">
-              <label htmlFor="password" className={labelClass}>
+              <label
+                htmlFor="password"
+                className="block mb-1.5 text-[14px] text-[#555555]"
+              >
                 Password
               </label>
               <div className="relative">
@@ -139,7 +147,7 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
                   type={showPassword ? "text" : "password"}
                   autoComplete="new-password"
                   placeholder="Enter your password"
-                  className={`${inputClass} pr-11`}
+                  className="w-full h-9.5 border border-[#E5E5E5] rounded-lg px-4 text-[13px] text-black outline-none placeholder:text-[#9A9A9A] focus:border-[#FA8B02] pr-11"
                   {...register("password")}
                 />
                 <button
@@ -163,7 +171,9 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
                 </button>
               </div>
               {errors.password && (
-                <p className={errorClass}>{errors.password.message}</p>
+                <p className="mt-1 text-[12px] text-red-500">
+                  {errors.password.message}
+                </p>
               )}
             </div>
 
@@ -175,12 +185,14 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
                   {...register("terms")}
                 />
                 <span>
-                  I agree with <span className="text-[#FA8B02]">Terms</span> and{" "}
+                  I agree with <span className="text-[#FA8B02]">Terms</span> and
                   <span className="text-[#FA8B02]">Privacy</span>
                 </span>
               </label>
               {errors.terms && (
-                <p className={errorClass}>{errors.terms.message}</p>
+                <p className="mt-1 text-[12px] text-red-500">
+                  {errors.terms.message}
+                </p>
               )}
             </div>
 
@@ -215,7 +227,7 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
           </button>
 
           <p className="mt-4 text-center text-[12px] text-[#333333]">
-            Already have an account?{" "}
+            Already have an account?
             <button
               type="button"
               onClick={onLoginClick}

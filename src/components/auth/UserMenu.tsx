@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
-const itemClass =
-  "w-full h-9 px-4 flex items-center gap-2.5 text-[13px] font-normal text-[#333333] hover:bg-[#F5F5F5] cursor-pointer";
 
 function UserMenu() {
   const [open, setOpen] = useState(false);
@@ -30,7 +28,7 @@ function UserMenu() {
   };
 
   return (
-    <div ref={menuRef} className="relative ml-4">
+    <div ref={menuRef} className="relative ml-2">
       <button
         type="button"
         onClick={() => setOpen(!open)}
@@ -49,7 +47,7 @@ function UserMenu() {
           <Link
             to="/my-tickets"
             onClick={() => setOpen(false)}
-            className={`${itemClass} border-b border-[#EEEEEE]`}
+            className="w-full h-9 px-4 flex items-center gap-2.5 text-[13px] font-normal text-[#333333] hover:bg-[#F5F5F5] cursor-pointer border-b border-[#EEEEEE]"
           >
             <svg
               viewBox="0 0 24 24"
@@ -63,7 +61,11 @@ function UserMenu() {
             </svg>
             My Tickets
           </Link>
-          <button type="button" onClick={handleLogout} className={itemClass}>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="w-full h-9 px-4 flex items-center gap-2.5 text-[13px] font-normal text-[#333333] hover:bg-[#F5F5F5] cursor-pointer"
+          >
             <svg
               viewBox="0 0 24 24"
               fill="none"

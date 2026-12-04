@@ -180,7 +180,7 @@ function Login({ onClose, onSignUpClick }: LoginProps) {
           </button>
 
           <p className="mt-4 text-center text-[12px] text-[#333333]">
-            Don't have an account?{" "}
+            Don't have an account?
             <button
               type="button"
               onClick={onSignUpClick}

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SignUp from "./auth/SignUp";
+import Login from "./auth/Login";
 import UserMenu from "./auth/UserMenu";
 import { useEffect, useState } from "react";
 import { supabase } from "./lib/supabaseClient";
@@ -8,8 +9,9 @@ import type { Session } from "@supabase/supabase-js";
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [signUpOpen, setSignUpOpen] = useState(false);
-  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  const [loginOpen, setLoginOpen] = useState(false);
 
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
   useEffect(() => {
     const {
       data: { subscription },
@@ -26,7 +28,10 @@ function Header() {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, newSession) => {
       setSession(newSession);
-      if (newSession) setSignUpOpen(false);
+      if (newSession) {
+        setSignUpOpen(false);
+        setLoginOpen(false);
+      }
     });
 
     return () => subscription.unsubscribe();
@@ -34,7 +39,24 @@ function Header() {
 
   return (
     <>
-      {signUpOpen && <SignUp onClose={() => setSignUpOpen(false)} />}
+      {signUpOpen && (
+        <SignUp
+          onClose={() => setSignUpOpen(false)}
+          onLoginClick={() => {
+            setSignUpOpen(false);
+            setLoginOpen(true);
+          }}
+        />
+      )}
+      {loginOpen && (
+        <Login
+          onClose={() => setLoginOpen(false)}
+          onSignUpClick={() => {
+            setLoginOpen(false);
+            setSignUpOpen(true);
+          }}
+        />
+      )}
       <header className=" h-27 fixed top-0 left-0 w-full z-50 bg-white/40  border-b border-white/30 flex items-center md:justify-around justify-between px-12.5 md:px-0 backdrop-blur-md ">
         <img src="/logo_georgia2.png" alt="" className="w-20 h-22.5" />
         <div className="flex items-center justify-between">
@@ -79,7 +101,12 @@ function Header() {
             </button>
             {session === null && (
               <div className="hidden md:flex items-center ">
-                <button className="w-19.25 h-11.75 ml-2.5">Login</button>
+                <button
+                  onClick={() => setLoginOpen(true)}
+                  className="w-19.25 h-11.75 ml-2.5 cursor-pointer"
+                >
+                  Login
+                </button>
                 <button
                   onClick={() => setSignUpOpen(true)}
                   className="lg:w-42 w-27.5 bg-[#FA8B02] lg:h-11.75 h-9.5 rounded-[50px] text-[15px] lg:text-[17px] text-white font-medium ml-2.5"
@@ -123,7 +150,10 @@ function Header() {
               {session === null && (
                 <div className="flex gap-13 h-17.5 items-center">
                   <button
-                    onClick={() => setMenuOpen(false)}
+                    onClick={() => {
+                      setMenuOpen(false);
+                      setLoginOpen(true);
+                    }}
                     className=" w-25 bg-white h-10 rounded-[50px] text-[16px] text-black font-medium"
                   >
                     Login

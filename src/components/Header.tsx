@@ -5,7 +5,7 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <>
-      <header className=" h-27 fixed top-0 left-0 w-full z-50 bg-white/40  border-b border-white/30 flex items-center md:justify-around justify-between px-12.5 md:px-0  ">
+      <header className=" h-27 fixed top-0 left-0 w-full z-50 bg-white/40  border-b border-white/30 flex items-center md:justify-around justify-between px-12.5 md:px-0 backdrop-blur-md ">
         <img src="logo_georgia2.png" alt="" className="w-20 h-22.5" />
         <div className="flex items-center justify-between">
           <nav className=" lg:gap-10 gap-7.5   hidden md:flex text-[15px] lg:text-[17px] font-medium text-black ">

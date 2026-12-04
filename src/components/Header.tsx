@@ -1,10 +1,28 @@
 import { Link } from "react-router-dom";
-
-import { useState } from "react";
+import SignUp from "./auth/SignUp";
+import { useEffect, useState } from "react";
+import { supabase } from "./lib/supabaseClient";
+import type { AuthChangeEvent, Session } from "@supabase/supabase-js";
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [signUpOpen, setSignUpOpen] = useState(false);
+
+  useEffect(() => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(
+      (event: AuthChangeEvent, session: Session | null) => {
+        console.log("Auth event:", event);
+        console.log("Logged in user:", session?.user ?? "No user");
+      },
+    );
+
+    return () => subscription.unsubscribe();
+  }, []);
+
   return (
     <>
+      {signUpOpen && <SignUp onClose={() => setSignUpOpen(false)} />}
       <header className=" h-27 fixed top-0 left-0 w-full z-50 bg-white/40  border-b border-white/30 flex items-center md:justify-around justify-between px-12.5 md:px-0 backdrop-blur-md ">
         <img src="logo_georgia2.png" alt="" className="w-20 h-22.5" />
         <div className="flex items-center justify-between">
@@ -39,9 +57,9 @@ function Header() {
                 <g opacity="0.6">
                   <path
                     d="M15.4168 7.2915L10.0002 12.7082L4.5835 7.2915"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     stroke="black"
                   />
                 </g>
@@ -49,7 +67,10 @@ function Header() {
             </button>
             <div className="hidden md:flex items-center ">
               <button className="w-19.25 h-11.75 ml-2.5">Login</button>
-              <button className="lg:w-42 w-27.5 bg-[#FA8B02] lg:h-11.75 h-9.5 rounded-[50px] text-[15px] lg:text-[17px] text-white font-medium ml-2.5">
+              <button
+                onClick={() => setSignUpOpen(true)}
+                className="lg:w-42 w-27.5 bg-[#FA8B02] lg:h-11.75 h-9.5 rounded-[50px] text-[15px] lg:text-[17px] text-white font-medium ml-2.5"
+              >
                 Sign Up
               </button>
             </div>
@@ -93,7 +114,10 @@ function Header() {
                 </button>
 
                 <button
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setSignUpOpen(true);
+                  }}
                   className="w-25 bg-[#FA8B02] h-10 rounded-[50px] text-[16px] text-white font-medium"
                 >
                   Sign Up

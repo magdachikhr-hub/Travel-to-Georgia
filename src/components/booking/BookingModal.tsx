@@ -10,6 +10,7 @@ interface BookingModalProps {
   initialDate: Date | null;
   initialTime: string;
   onClose: () => void;
+  onPurchase: () => void;
 }
 
 function getAvailableDates(allowedWeekdays: number[]): Date[] {
@@ -44,6 +45,7 @@ function BookingModal({
   initialDate,
   initialTime,
   onClose,
+  onPurchase,
 }: BookingModalProps) {
   const [selectedDate, setSelectedDate] = useState(
     initialDate ? toISODate(initialDate) : "",
@@ -80,7 +82,7 @@ function BookingModal({
       total,
       currency,
     });
-    onClose();
+    onPurchase();
   };
 
   return (

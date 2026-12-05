@@ -5,6 +5,7 @@ import Calendar from "../components/common/Calendar";
 import Gallery from "../components/Gallery";
 import Reviews from "../components/Reviews";
 import BookingModal from "../components/booking/BookingModal";
+import SuccessModal from "../components/booking/SuccessModal";
 import Login from "../components/auth/Login";
 import SignUp from "../components/auth/SignUp";
 import { supabase } from "../components/lib/supabaseClient";
@@ -51,6 +52,7 @@ function Details({ table }: DetailsProps) {
   const [time, setTime] = useState("");
   const [authModal, setAuthModal] = useState<"login" | "signup" | null>(null);
   const [bookingUserId, setBookingUserId] = useState<string | null>(null);
+  const [purchased, setPurchased] = useState(false);
 
   const handleBuyNow = async () => {
     const { data } = await supabase.auth.getSession();
@@ -416,8 +418,13 @@ function Details({ table }: DetailsProps) {
           initialDate={date}
           initialTime={time}
           onClose={() => setBookingUserId(null)}
+          onPurchase={() => {
+            setBookingUserId(null);
+            setPurchased(true);
+          }}
         />
       )}
+      {purchased && <SuccessModal onClose={() => setPurchased(false)} />}
     </main>
   );
 }

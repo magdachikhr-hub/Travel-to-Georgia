@@ -29,6 +29,7 @@ function TourPackages() {
                 key={tour.id}
                 tour={tour}
                 to={`/tour-packages/${tour.id}`}
+                showReadMore
               />
             ))}
           </div>
@@ -44,11 +45,12 @@ function TourPackages() {
           <p className="text-red-600">Could not load services.</p>
         ) : (
           <div className=" grid max-w-275 grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
-            {services.map((service) => (
+            {services.slice(0, 4).map((service) => (
               <ServiceCard
                 key={service.id}
                 service={service}
                 to={`/services/${service.id}`}
+                showReadMore
               />
             ))}
           </div>

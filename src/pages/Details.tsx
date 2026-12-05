@@ -1,0 +1,383 @@
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import UseDetails from "../hooks/UseDetails";
+import Calendar from "../components/common/Calendar";
+import { toISODate } from "../utils/dates";
+
+const WEEKDAY_NAMES = [
+  "sunday",
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+];
+
+function toWeekdayNumbers(days: string[] | null): number[] {
+  if (!days || days.length === 0) return [];
+  if (days.some((d) => d.toLowerCase() === "every day")) {
+    return [0, 1, 2, 3, 4, 5, 6];
+  }
+  return days
+    .map((d) => WEEKDAY_NAMES.indexOf(d.toLowerCase()))
+    .filter((n) => n !== -1);
+}
+
+function formatDuration(hours: number): string {
+  const h = Math.floor(hours);
+  const m = Math.round((hours - h) * 60);
+  const parts: string[] = [];
+  if (h > 0) parts.push(`${h} ${h === 1 ? "hour" : "hours"}`);
+  if (m > 0) parts.push(`${m} minutes`);
+  return parts.join(" ");
+}
+
+interface DetailsProps {
+  table: "tours" | "services";
+}
+
+function Details({ table }: DetailsProps) {
+  const { id } = useParams();
+  const { item, loading, error } = UseDetails(table, id);
+
+  const [activeImage, setActiveImage] = useState(0);
+  const [date, setDate] = useState<Date | null>(null);
+  const [time, setTime] = useState("");
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  if (loading) return <p className="p-6">Loading…</p>;
+  if (error)
+    return <p className="p-6 text-red-600">Could not load this page.</p>;
+  if (!item) {
+    return (
+      <main className="mx-auto max-w-295 px-6 py-12">
+        <p>We could not find this page.</p>
+        <Link to="/tour-packages" className="text-[#f7900a]">
+          ← Back to tour packages
+        </Link>
+      </main>
+    );
+  }
+
+  const gallery = Array.from(
+    new Set(
+      [item.image_url, ...(item.images ?? [])].filter((url): url is string =>
+        Boolean(url),
+      ),
+    ),
+  ).slice(0, 4);
+
+  return (
+    <main className="mx-auto max-w-295 px-6 py-8 lg:px-7.5 lg:py-10 lg:mt-30 mt-25">
+      <Link
+        to="/tour-packages"
+        className="inline-flex items-center gap-2 text-[14px] text-[#858585] no-underline hover:text-[#f7900a]"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M19 12H5M11 6l-6 6 6 6" />
+        </svg>
+        Back
+      </Link>
+
+      <div className="mt-8 flex flex-col gap-9 md:flex-row lg:gap-10 ">
+        <div className="w-full max-w-full h-full md:w-108 md:max-w-108 md:flex-none lg:w-120">
+          {gallery.length > 0 ? (
+            <img
+              src={gallery[activeImage]}
+              alt={item.name}
+              className="h-65 w-full rounded-2xl object-cover md:h-117.5 lg:h-118.75"
+            />
+          ) : (
+            <div className="h-65 w-full rounded-2xl bg-[#e6e6e6] md:h-112.5 lg:h-125" />
+          )}
+          {gallery.length > 1 && (
+            <div className="mt-3 flex gap-3">
+              {gallery.map((url, index) => (
+                <button
+                  key={url}
+                  type="button"
+                  onClick={() => setActiveImage(index)}
+                  className={`h-17.5 flex-1 cursor-pointer overflow-hidden rounded-xl border-2 bg-transparent p-0 lg:h-25 ${
+                    index === activeImage
+                      ? "border-[#f7900a]"
+                      : "border-transparent"
+                  }`}
+                >
+                  <img
+                    src={url}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="flex-1">
+          <h1 className="m-0 text-[28px] font-extrabold leading-tight text-[#333333] lg:text-[36px]">
+            {item.name}
+          </h1>
+
+          {item.price !== null && (
+            <p className="mt-4 flex items-baseline gap-2 text-[16px] text-[#333333]">
+              from
+              <span className="text-[24px] font-bold text-[#f7900a]">
+                {item.price} {item.currency}
+              </span>
+              {item.price_unit && (
+                <span className="text-[13px] text-[#858585]">
+                  {item.price_unit}
+                </span>
+              )}
+            </p>
+          )}
+
+          {item.description && (
+            <p className="mt-3 text-[14px] leading-5.5 text-[#858585]">
+              {item.description}
+            </p>
+          )}
+
+          <p className="my-3 text-[13px] lg:text-[15px] font-semibold text-[#333333]">
+            Select a date
+          </p>
+          <div className="w-67.5 max-w-full rounded-xl border border-[#ececec] bg-white">
+            <Calendar
+              value={date}
+              minDate={today}
+              allowedWeekdays={toWeekdayNumbers(item.days)}
+              onSelect={setDate}
+            />
+          </div>
+          {toWeekdayNumbers(item.days).length === 0 && (
+            <p className="m-0 mt-2 text-[12px] text-[#858585]">
+              Dates for this one are still to be decided.
+            </p>
+          )}
+          <div className="flex flex-col">
+            <p className=" mb-2 mt-4 text-[13px] font-semibold text-[#333333]">
+              Time
+            </p>
+            <div className="relative w-67.5 max-w-full">
+              <select
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+                disabled={!item.times || item.times.length === 0}
+                className="h-11 w-full appearance-none rounded-[10px] border border-[#ececec] bg-white px-4 pr-10 text-[13px] text-[#333333] focus:outline-2 focus:outline-[#FA8B02]"
+              >
+                <option value="">Select the time</option>
+                {item.times?.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+              <svg
+                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#858585"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                console.log({
+                  table,
+                  id: item.id,
+                  name: item.name,
+                  date: date ? toISODate(date) : null,
+                  time,
+                })
+              }
+              className="mt-4 h-11 w-67.5 max-w-full cursor-pointer rounded-[50px] border-0 bg-[#FA8B02] text-[15px] font-semibold text-white hover:brightness-110"
+            >
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+      <section className="mt-11 max-w-120 lg:mt-12.5">
+        <h2 className="mb-4 text-[22px] font-bold text-[#333333]">Details</h2>
+
+        {item.details && (
+          <p className="m-0 whitespace-pre-line text-[14px] leading-5.5 text-[#333333]">
+            {item.details}
+          </p>
+        )}
+
+        <ul className="m-0 mt-6 flex list-none flex-col gap-4 p-0">
+          {item.max_people !== null && (
+            <li className="flex items-center gap-3 text-[14px] text-[#333333]">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#f7900a"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="flex-none"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />
+              </svg>
+              <span>
+                <strong>Number of group:</strong> Up to {item.max_people}
+              </span>
+            </li>
+          )}
+
+          {item.duration_hours !== null && (
+            <li className="flex items-center gap-3 text-[14px] text-[#333333]">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#f7900a"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="flex-none"
+              >
+                <path d="M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20" />
+              </svg>
+              <span>
+                <strong>Duration:</strong> {formatDuration(item.duration_hours)}
+              </span>
+            </li>
+          )}
+
+          {item.departure_area && (
+            <li className="flex items-center gap-3 text-[14px] text-[#333333]">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#f7900a"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="flex-none"
+              >
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+              </svg>
+              <span>
+                <strong>Departing and arriving areas:</strong>{" "}
+                {item.departure_area}
+              </span>
+            </li>
+          )}
+
+          {item.guide_service && (
+            <li className="flex items-center gap-3 text-[14px] text-[#333333]">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#f7900a"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="flex-none"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8" />
+              </svg>
+              <span>
+                <strong>Guide service:</strong> {item.guide_service}
+              </span>
+            </li>
+          )}
+
+          {item.languages && item.languages.length > 0 && (
+            <li className="flex items-center gap-3 text-[14px] text-[#333333]">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#f7900a"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="flex-none"
+              >
+                <path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" />
+              </svg>
+              <span>
+                <strong>Language:</strong> {item.languages.join(", ")}
+              </span>
+            </li>
+          )}
+
+          {item.entry_fees && (
+            <li className="flex items-center gap-3 text-[14px] text-[#333333]">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#f7900a"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="flex-none"
+              >
+                <path d="M2 6h20v12H2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+              </svg>
+              <span>
+                <strong>Entry fees:</strong> {item.entry_fees}
+              </span>
+            </li>
+          )}
+
+          {item.transportation && (
+            <li className="flex items-center gap-3 text-[14px] text-[#333333]">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#f7900a"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="flex-none"
+              >
+                <path d="M8 6v6M16 6v6M2 12h20M7 18h10M4 5c-1 1.6-1.5 5.200-1.500 8.500C2.500 16.200 3 18 3 18h18s.5-1.800.5-4.500c0-3.300-.5-6.900-1.500-8.500C19 3.500 17 3 12 3S5 3.500 4 5zM7 18v2M17 18v2" />
+              </svg>
+              <span>
+                <strong>Transportation:</strong> {item.transportation}
+              </span>
+            </li>
+          )}
+        </ul>
+      </section>
+    </main>
+  );
+}
+
+export default Details;

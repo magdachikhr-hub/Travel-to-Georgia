@@ -9,6 +9,7 @@ import Footer from "./components/Footer.tsx";
 import ScrollToTop from "./components/ScrollToTop.tsx";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import MyTickets from "./pages/MyTickets.tsx";
+import Details from "./pages/Details.tsx";
 
 function App() {
   return (
@@ -27,6 +28,8 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/my-tickets" element={<MyTickets></MyTickets>} />
         </Route>
+        <Route path="/tour-packages/:id" element={<Details table="tours" />} />
+        <Route path="/services/:id" element={<Details table="services" />} />
       </Routes>
       <Footer />
     </>

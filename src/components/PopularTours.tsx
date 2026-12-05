@@ -51,7 +51,7 @@ function PopularTours() {
       >
         {tours.map((tour) => (
           <div key={tour.id} className="flex-none snap-start">
-            <TourCard tour={tour} />
+            <TourCard tour={tour} to={`/tour-packages/${tour.id}`} />{" "}
           </div>
         ))}
       </div>

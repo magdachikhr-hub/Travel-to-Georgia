@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { Tour } from "../types/tours";
 import ReadMore from "./common/ReadMore";
 
@@ -11,9 +12,10 @@ function formatDays(days: string[]): string {
 interface TourCardProps {
   tour: Tour;
   to?: string;
+  showReadMore?: boolean;
 }
 
-function TourCard({ tour, to }: TourCardProps) {
+function TourCard({ tour, to, showReadMore = false }: TourCardProps) {
   return (
     <div className={`w-67.5 ${to ? "" : "h-127.5"}`}>
       {tour.image_url ? (
@@ -27,7 +29,16 @@ function TourCard({ tour, to }: TourCardProps) {
       )}
 
       <h3 className="mt-3 line-clamp-2 h-12 text-[18px] font-bold leading-6 text-[#3b3b3b]">
-        {tour.name}
+        {to ? (
+          <Link
+            to={to}
+            className="text-inherit no-underline hover:text-[#f7900a]"
+          >
+            {tour.name}
+          </Link>
+        ) : (
+          tour.name
+        )}
       </h3>
 
       <p className="mt-2 flex h-7 items-baseline gap-2 text-[14px] text-[#3b3b3b]">
@@ -77,7 +88,7 @@ function TourCard({ tour, to }: TourCardProps) {
         {tour.description}
       </p>
 
-      {to && <ReadMore to={to} />}
+      {to && showReadMore && <ReadMore to={to} />}
     </div>
   );
 }

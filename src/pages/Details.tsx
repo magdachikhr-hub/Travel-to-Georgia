@@ -2,9 +2,12 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import UseDetails from "../hooks/UseDetails";
 import Calendar from "../components/common/Calendar";
-import { toISODate } from "../utils/dates";
 import Gallery from "../components/Gallery";
 import Reviews from "../components/Reviews";
+import BookingModal from "../components/booking/BookingModal";
+import Login from "../components/auth/Login";
+import SignUp from "../components/auth/SignUp";
+import { supabase } from "../components/lib/supabaseClient";
 
 const WEEKDAY_NAMES = [
   "sunday",
@@ -46,6 +49,18 @@ function Details({ table }: DetailsProps) {
   const [activeImage, setActiveImage] = useState(0);
   const [date, setDate] = useState<Date | null>(null);
   const [time, setTime] = useState("");
+  const [authModal, setAuthModal] = useState<"login" | "signup" | null>(null);
+  const [bookingUserId, setBookingUserId] = useState<string | null>(null);
+
+  const handleBuyNow = async () => {
+    const { data } = await supabase.auth.getSession();
+
+    if (data.session) {
+      setBookingUserId(data.session.user.id);
+    } else {
+      setAuthModal("login");
+    }
+  };
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -205,15 +220,7 @@ function Details({ table }: DetailsProps) {
             </div>
             <button
               type="button"
-              onClick={() =>
-                console.log({
-                  table,
-                  id: item.id,
-                  name: item.name,
-                  date: date ? toISODate(date) : null,
-                  time,
-                })
-              }
+              onClick={handleBuyNow}
               className="mt-4 h-11 w-67.5 max-w-full cursor-pointer rounded-[50px] border-0 bg-[#FA8B02] text-[15px] font-semibold text-white hover:brightness-110"
             >
               Buy Now
@@ -386,6 +393,31 @@ function Details({ table }: DetailsProps) {
       <section>
         <Reviews></Reviews>
       </section>
+
+      {authModal === "login" && (
+        <Login
+          onClose={() => setAuthModal(null)}
+          onSignUpClick={() => setAuthModal("signup")}
+        />
+      )}
+      {authModal === "signup" && (
+        <SignUp
+          onClose={() => setAuthModal(null)}
+          onLoginClick={() => setAuthModal("login")}
+        />
+      )}
+      {bookingUserId && (
+        <BookingModal
+          key={item.id}
+          item={item}
+          table={table}
+          userId={bookingUserId}
+          allowedWeekdays={toWeekdayNumbers(item.days)}
+          initialDate={date}
+          initialTime={time}
+          onClose={() => setBookingUserId(null)}
+        />
+      )}
     </main>
   );
 }

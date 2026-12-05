@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import UseDetails from "../hooks/UseDetails";
 import Calendar from "../components/common/Calendar";
 import { toISODate } from "../utils/dates";
+import Gallery from "../components/Gallery";
+import Reviews from "../components/Reviews";
 
 const WEEKDAY_NAMES = [
   "sunday",
@@ -69,6 +71,8 @@ function Details({ table }: DetailsProps) {
       ),
     ),
   ).slice(0, 4);
+
+  const carouselImages = [...gallery, ...gallery];
 
   return (
     <main className="mx-auto max-w-295 px-6 py-8 lg:px-7.5 lg:py-10 lg:mt-30 mt-25">
@@ -375,6 +379,12 @@ function Details({ table }: DetailsProps) {
             </li>
           )}
         </ul>
+      </section>
+      <section>
+        <Gallery images={carouselImages}></Gallery>
+      </section>
+      <section>
+        <Reviews></Reviews>
       </section>
     </main>
   );

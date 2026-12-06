@@ -9,6 +9,7 @@ import SuccessModal from "../components/booking/SuccessModal";
 import Login from "../components/auth/Login";
 import SignUp from "../components/auth/SignUp";
 import { supabase } from "../components/lib/supabaseClient";
+import DetailsLoading from "../components/loaders/DetailsLoading";
 
 const WEEKDAY_NAMES = [
   "sunday",
@@ -67,7 +68,7 @@ function Details({ table }: DetailsProps) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  if (loading) return <p className="p-6">Loading…</p>;
+  if (loading) return <DetailsLoading></DetailsLoading>;
   if (error)
     return <p className="p-6 text-red-600">Could not load this page.</p>;
   if (!item) {

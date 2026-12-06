@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
+import useServices from "../hooks/useServices";
 
 const SERVICES = [
   "Horse Riding in Borjomi",
-  "Paragliding in Gudauri",
+  "Sunset Paragliding in Gudauri",
   "Rafting on the Aragvi River",
-  "Black Sea Boat Rides",
+  "Black Sea Boat Ride in Batumi",
 ];
 
 const PAGES = [
@@ -15,6 +16,8 @@ const PAGES = [
 ];
 
 function Footer() {
+  const { services } = useServices();
+
   return (
     <footer className="bg-[#333333] px-6 pt-10 text-white lg:px-7.5">
       <div className="mx-auto max-w-295">
@@ -33,11 +36,27 @@ function Footer() {
               Services
             </h3>
             <ul className="m-0 flex list-none flex-col items-center gap-4 p-0 lg:items-start">
-              {SERVICES.map((service) => (
-                <li key={service} className="text-[14px] font-medium">
-                  {service}
-                </li>
-              ))}
+              {SERVICES.map((serviceName) => {
+                const service = services.find(
+                  (s) =>
+                    s.name.trim().toLowerCase() === serviceName.toLowerCase(),
+                );
+
+                return (
+                  <li key={serviceName} className="text-[14px] font-medium">
+                    {service ? (
+                      <Link
+                        to={`/services/${service.id}`}
+                        className="text-white no-underline hover:text-[#f7900a]"
+                      >
+                        {serviceName}
+                      </Link>
+                    ) : (
+                      serviceName
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 

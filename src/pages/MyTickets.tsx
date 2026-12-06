@@ -55,9 +55,9 @@ function MyTickets() {
         </p>
       )}
       {!loading && !error && bookings.length === 0 && (
-        <p className="mt-6 text-[14px] text-[#858585]">
-          You have no tickets yet.
-        </p>
+        <div className="mb-25 mt-10 flex flex-col items-center text-center lg:mb-35">
+          <img src="/no-tickets.png" alt="Travellers with a suitcase" />
+        </div>
       )}
 
       {bookings.length > 0 && (

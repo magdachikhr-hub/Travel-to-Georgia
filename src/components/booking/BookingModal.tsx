@@ -122,11 +122,12 @@ function BookingModal({
                   >
                     <path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4" />
                   </svg>
+
                   <select
                     value={selectedDate}
                     onChange={(e) => setSelectedDate(e.target.value)}
                     disabled={dates.length === 0}
-                    className="h-11 w-full cursor-pointer rounded-md border border-[#e6e6e6] bg-white pl-9 pr-3 text-[13px] text-[#333333] focus:outline-2 focus:outline-[#FA8B02]"
+                    className="h-11 w-full cursor-pointer appearance-none rounded-md border border-[#e6e6e6] bg-white pl-9 pr-10 text-[13px] text-[#333333] focus:outline-2 focus:outline-[#FA8B02]"
                   >
                     <option value="">Select a date</option>
                     {dates.map((d) => (
@@ -135,6 +136,20 @@ function BookingModal({
                       </option>
                     ))}
                   </select>
+
+                  <svg
+                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#858585"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
                 </div>
               </label>
 
@@ -151,11 +166,12 @@ function BookingModal({
                   >
                     <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" />
                   </svg>
+
                   <select
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
                     disabled={!item.times || item.times.length === 0}
-                    className="h-11 w-full cursor-pointer rounded-md border border-[#e6e6e6] bg-white pl-9 pr-3 text-[13px] text-[#333333] focus:outline-2 focus:outline-[#FA8B02]"
+                    className="h-11 w-full cursor-pointer appearance-none rounded-md border border-[#e6e6e6] bg-white pl-9 pr-10 text-[13px] text-[#333333] focus:outline-2 focus:outline-[#FA8B02]"
                   >
                     <option value="">Select the time</option>
                     {item.times?.map((t) => (
@@ -164,25 +180,55 @@ function BookingModal({
                       </option>
                     ))}
                   </select>
+
+                  <svg
+                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#858585"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
                 </div>
               </label>
 
               <label className="block text-[15px] text-[#333333]">
                 How many tickets?
-                <select
-                  value={tickets}
-                  onChange={(e) => setTickets(Number(e.target.value))}
-                  className="mt-3 h-11 w-full cursor-pointer rounded-md border border-[#e6e6e6] bg-white px-3 text-[13px] text-[#333333] focus:outline-2 focus:outline-[#FA8B02]"
-                >
-                  {Array.from({ length: maxTickets }, (_, i) => i + 1).map(
-                    (n) => (
-                      <option key={n} value={n}>
-                        {n} {n === 1 ? "person" : "people"} -{" "}
-                        {(item.price ?? 0) * n} {currency}
-                      </option>
-                    ),
-                  )}
-                </select>
+                <div className="relative mt-2">
+                  <select
+                    value={tickets}
+                    onChange={(e) => setTickets(Number(e.target.value))}
+                    className="h-11 w-full appearance-none rounded-[10px] border border-[#ececec] bg-white px-4 pr-10 text-[13px] text-[#333333] focus:outline-2 focus:outline-[#FA8B02]"
+                  >
+                    {Array.from({ length: maxTickets }, (_, i) => i + 1).map(
+                      (n) => (
+                        <option key={n} value={n}>
+                          {n} {n === 1 ? "person" : "people"} -{" "}
+                          {(item.price ?? 0) * n} {currency}
+                        </option>
+                      ),
+                    )}
+                  </select>
+
+                  <svg
+                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#858585"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </div>
               </label>
             </div>
 

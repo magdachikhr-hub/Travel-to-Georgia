@@ -12,3 +12,28 @@ export function isSameDay(a: Date | null, b: Date): boolean {
     a.getDate() === b.getDate()
   );
 }
+
+const WEEKDAY_NAMES = [
+  "sunday",
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+];
+
+// "Friday", "friday " and "Fri" all give 5; "Every day" gives all seven
+export function toWeekdayNumbers(days: string[] | null): number[] {
+  if (!days || days.length === 0) return [];
+  if (days.some((d) => d.trim().toLowerCase() === "every day")) {
+    return [0, 1, 2, 3, 4, 5, 6];
+  }
+  return days
+    .map((d) => d.trim().toLowerCase())
+    .filter((name) => name.length >= 3)
+    .map((name) =>
+      WEEKDAY_NAMES.findIndex((w) => w.startsWith(name.slice(0, 3))),
+    )
+    .filter((n) => n !== -1);
+}

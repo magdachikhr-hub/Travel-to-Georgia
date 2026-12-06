@@ -4,8 +4,11 @@ import InfoSection from "../components/InfoSection";
 import Services from "../components/Services";
 import FAQ from "../components/FAQ";
 import Reviews from "../components/Reviews";
+import { useNavigate } from "react-router-dom";
 
 function Home() {
+  const navigate = useNavigate();
+
   return (
     <main className="relative">
       <section
@@ -18,7 +21,17 @@ function Home() {
         </h1>
       </div>
       <div className="absolute inset-x-0 top-62.5 md:top-70 lg:top-105 mx-auto w-full max-w-325 px-4">
-        <SearchForm onSearch={(values) => console.log(values)} />
+        <SearchForm
+          onSearch={(values) => {
+            if (!values.tourId) {
+              navigate("/tour-packages");
+              return;
+            }
+            navigate(`/tour-packages/${values.tourId}`, {
+              state: { date: values.date, people: values.people },
+            });s
+          }}
+        />{" "}
       </div>
       <section
         className="block md:hidden h-screen bg-cover bg-no-repeat bg-center"

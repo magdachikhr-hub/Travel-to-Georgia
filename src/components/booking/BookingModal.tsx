@@ -11,6 +11,7 @@ interface BookingModalProps {
   initialTime: string;
   onClose: () => void;
   onPurchase: () => void;
+  initialTickets?: number;
 }
 
 function getAvailableDates(allowedWeekdays: number[]): Date[] {
@@ -45,26 +46,29 @@ function BookingModal({
   initialTime,
   onClose,
   onPurchase,
+  initialTickets,
 }: BookingModalProps) {
   const [selectedDate, setSelectedDate] = useState(
     initialDate ? toISODate(initialDate) : "",
   );
   const [time, setTime] = useState(initialTime);
-  const [tickets, setTickets] = useState(1);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
+
+  const maxTickets = item.max_people ?? 10;
+  const [tickets, setTickets] = useState(
+    Math.min(initialTickets ?? 1, maxTickets),
+  );
 
   const dates = getAvailableDates(allowedWeekdays);
   const date = dates.find((d) => toISODate(d) === selectedDate);
   const currency = item.currency ?? "GEL";
   const total = (item.price ?? 0) * tickets;
-  const maxTickets = item.max_people ?? 10;
   const canPurchase = Boolean(date && time && item.price !== null);
 
   useEffect(() => {
     const previousOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
-
     return () => {
       document.documentElement.style.overflow = previousOverflow;
     };

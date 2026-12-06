@@ -16,9 +16,10 @@ function Calendar({
   allowedWeekdays,
   onSelect,
 }: CalendarProps) {
-  const [viewMonth, setViewMonth] = useState(
-    new Date(minDate.getFullYear(), minDate.getMonth(), 1),
-  );
+  const [viewMonth, setViewMonth] = useState(() => {
+    const start = value ?? minDate;
+    return new Date(start.getFullYear(), start.getMonth(), 1);
+  });
 
   const year = viewMonth.getFullYear();
   const month = viewMonth.getMonth();
@@ -38,7 +39,14 @@ function Calendar({
 
   const isFirstMonth =
     year === minDate.getFullYear() && month === minDate.getMonth();
-
+  console.log(
+    "allowed:",
+    allowedWeekdays,
+    "| minDate:",
+    minDate.toString(),
+    "| first cell:",
+    cells.find((c) => c)?.toString(),
+  );
   return (
     <div className="w-67.5 px-4 pb-3.5 pt-4.5">
       <div className="mb-3.5 flex items-center justify-between">

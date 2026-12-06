@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import UseDetails from "../hooks/UseDetails";
 import Calendar from "../components/common/Calendar";
 import Gallery from "../components/Gallery";
@@ -10,27 +10,14 @@ import Login from "../components/auth/Login";
 import SignUp from "../components/auth/SignUp";
 import { supabase } from "../components/lib/supabaseClient";
 import DetailsLoading from "../components/loaders/DetailsLoading";
+import { toWeekdayNumbers } from "../utils/dates";
 
-const WEEKDAY_NAMES = [
-  "sunday",
-  "monday",
-  "tuesday",
-  "wednesday",
-  "thursday",
-  "friday",
-  "saturday",
-];
-
-function toWeekdayNumbers(days: string[] | null): number[] {
-  if (!days || days.length === 0) return [];
-  if (days.some((d) => d.toLowerCase() === "every day")) {
-    return [0, 1, 2, 3, 4, 5, 6];
-  }
-  return days
-    .map((d) => WEEKDAY_NAMES.indexOf(d.toLowerCase()))
-    .filter((n) => n !== -1);
+function parseISODate(value: string): Date {
+  const [y, m, d] = value.split("-").map(Number);
+  return new Date(y, m - 1, d);
 }
-
+const today = new Date();
+today.setHours(0, 0, 0, 0);
 function formatDuration(hours: number): string {
   const h = Math.floor(hours);
   const m = Math.round((hours - h) * 60);
@@ -47,9 +34,16 @@ interface DetailsProps {
 function Details({ table }: DetailsProps) {
   const { id } = useParams();
   const { item, loading, error } = UseDetails(table, id);
+  const location = useLocation();
+  const searched = location.state as {
+    date: string | null;
+    people: number | null;
+  } | null;
 
   const [activeImage, setActiveImage] = useState(0);
-  const [date, setDate] = useState<Date | null>(null);
+  const [date, setDate] = useState<Date | null>(
+    searched?.date ? parseISODate(searched.date) : null,
+  );
   const [time, setTime] = useState("");
   const [authModal, setAuthModal] = useState<"login" | "signup" | null>(null);
   const [bookingUserId, setBookingUserId] = useState<string | null>(null);
@@ -416,6 +410,7 @@ function Details({ table }: DetailsProps) {
           table={table}
           allowedWeekdays={toWeekdayNumbers(item.days)}
           initialDate={date}
+          initialTickets={searched?.people ?? 1}
           initialTime={time}
           onClose={() => setBookingUserId(null)}
           onPurchase={() => {

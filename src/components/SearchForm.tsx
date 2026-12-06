@@ -1,7 +1,7 @@
 import { useState } from "react";
 import useTours from "../hooks/useTours";
 import Calendar from "./common/Calendar";
-import { toISODate } from "../utils/dates";
+import { toISODate, toWeekdayNumbers } from "../utils/dates";
 
 type FieldName = "tour" | "people" | "date";
 
@@ -18,16 +18,6 @@ interface SearchFormProps {
 function makePeopleOptions(max: number): string[] {
   return Array.from({ length: max }, (_, i) => String(i + 1));
 }
-
-const WEEKDAY_NAMES = [
-  "sunday",
-  "monday",
-  "tuesday",
-  "wednesday",
-  "thursday",
-  "friday",
-  "saturday",
-];
 
 interface OptionListProps {
   options: string[];
@@ -64,9 +54,7 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
   const [date, setDate] = useState<Date | null>(null);
 
   const selectedTour = tours.find((t) => t.name === tourName) ?? null;
-  const allowedWeekdays = selectedTour
-    ? selectedTour.days.map((day) => WEEKDAY_NAMES.indexOf(day.toLowerCase()))
-    : [];
+  const allowedWeekdays = toWeekdayNumbers(selectedTour?.days ?? null);
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -96,7 +84,7 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
           onClick={() =>
             setOpenDropdown(openDropdown === "tour" ? null : "tour")
           }
-          className="flex min-h-16 w-full cursor-pointer flex-col justify-center gap-1 rounded-[10px] border-0 bg-transparent px-4 py-2 lg:px-7text-left hover:bg-[#fafafa]"
+          className="flex min-h-16 w-full cursor-pointer flex-col justify-center gap-1 rounded-[10px] border-0 bg-transparent px-4 py-2 lg:px-7 text-left hover:bg-[#fafafa]"
         >
           <span className="flex items-center gap-2 text-[16px] font-semibold text-[#3b3b3b]">
             <svg
@@ -294,7 +282,7 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
                   }}
                 />
                 <p className="m-0 border-t border-[#e6e6e6] px-4 py-2.5 text-[12px] text-[#8a8a8a]">
-                  Runs on: {selectedTour.days.join(", ")}
+                  Runs on: {selectedTour.days?.join(", ")}
                 </p>
               </>
             ) : (

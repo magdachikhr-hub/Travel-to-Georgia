@@ -29,9 +29,9 @@ function Home() {
             }
             navigate(`/tour-packages/${values.tourId}`, {
               state: { date: values.date, people: values.people },
-            });s
+            });
           }}
-        />{" "}
+        />
       </div>
       <section
         className="block md:hidden h-screen bg-cover bg-no-repeat bg-center"

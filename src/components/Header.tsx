@@ -62,10 +62,30 @@ function Header() {
         <img src="/logo_georgia2.png" alt="" className="w-20 h-22.5" />
         <div className="flex items-center justify-between">
           <nav className=" lg:gap-10 gap-7.5   hidden md:flex text-[15px] lg:text-[17px] font-medium text-black ">
-            <Link to={"/"}>Home</Link>
-            <Link to={"/about-us"}>About Us</Link>
-            <Link to={"/tour-packages"}>Tour Packages</Link>
-            <Link to={"/contact-us"}>Contact Us</Link>
+            <Link
+              to={"/"}
+              className="hover:text-[#FA8B02] active:text-[#FA8B02]"
+            >
+              Home
+            </Link>
+            <Link
+              to={"/about-us"}
+              className="hover:text-[#FA8B02] active:text-[#FA8B02]"
+            >
+              About Us
+            </Link>
+            <Link
+              to={"/tour-packages"}
+              className="hover:text-[#FA8B02] active:text-[#FA8B02]"
+            >
+              Tour Packages
+            </Link>
+            <Link
+              to={"/contact-us"}
+              className="hover:text-[#FA8B02] active:text-[#FA8B02]"
+            >
+              Contact Us
+            </Link>
           </nav>
           <button
             className="md:hidden order-2 md:order-0 ml-3"

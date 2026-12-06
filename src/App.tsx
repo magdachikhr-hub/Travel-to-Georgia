@@ -10,6 +10,7 @@ import ScrollToTop from "./components/ScrollToTop.tsx";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import MyTickets from "./pages/MyTickets.tsx";
 import Details from "./pages/Details.tsx";
+import Profile from "./pages/Profile.tsx";
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
         </Route>
         <Route path="/tour-packages/:id" element={<Details table="tours" />} />
         <Route path="/services/:id" element={<Details table="services" />} />
+        <Route path="/profile" element={<Profile />} />
       </Routes>
       <Footer />
     </>

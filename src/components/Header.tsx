@@ -136,7 +136,9 @@ function Header() {
                 </button>
               </div>
             )}
-            {session && <UserMenu />}
+            {session && (
+              <UserMenu avatarUrl={session.user.user_metadata?.avatar_url} />
+            )}
           </div>
           {menuOpen && (
             <nav className="absolute top-full right-0 w-full bg-white/40 shadow-lg flex flex-col  items-center   md:hidden font-medium text-black text-[16px] backdrop-blur-md ">

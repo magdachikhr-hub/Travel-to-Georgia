@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import useTours from "../hooks/useTours";
 import CarouselArrows from "./common/CarouselArrows";
 import TourCard from "./TourCard";
-
+import PopularToursLoading from "./loaders/PopularToursLoading ";
 function PopularTours() {
   const { tours, loading, error } = useTours();
   const rowRef = useRef<HTMLDivElement>(null);
@@ -25,7 +25,7 @@ function PopularTours() {
     setCanGoForward(row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
   };
 
-  if (loading) return <p className="p-6">Loading tours…</p>;
+  if (loading) return <PopularToursLoading></PopularToursLoading>;
   if (error)
     return <p className="p-6 text-red-600">Could not load tours: {error}</p>;
 

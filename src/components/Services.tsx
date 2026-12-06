@@ -1,10 +1,10 @@
 import UseServices from "../hooks/useServices";
 import ServiceCard from "./ServiceCard";
-
+import ServicesLoading from "./loaders/ServiceLoading";
 function Services() {
   const { services, error, loading } = UseServices();
 
-  if (loading) return <p className="p-6">Loading services…</p>;
+  if (loading) return <ServicesLoading></ServicesLoading>;
   if (error)
     return <p className="p-6 text-red-600">Could not load services.</p>;
 

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../components/lib/supabaseClient";
 import type { Booking } from "../types/booking";
 import PopularTours from "../components/PopularTours";
-
+import TicketsLoading from "../components/loaders/TicketsLoading";
 function formatDate(value: string): string {
   return new Date(`${value}T00:00:00`)
     .toLocaleDateString("en-GB", {
@@ -48,7 +48,7 @@ function MyTickets() {
     <main className="mx-auto mt-25 min-h-screen max-w-295 px-6 py-8 lg:mt-30 lg:px-7.5 lg:py-10">
       <h1 className="text-[24px] font-extrabold text-[#333333]">My Tickets</h1>
 
-      {loading && <p className="mt-6 text-[14px]">Loading…</p>}
+      {loading && <TicketsLoading />}
       {error && (
         <p className="mt-6 text-[14px] text-red-600">
           Could not load your tickets.

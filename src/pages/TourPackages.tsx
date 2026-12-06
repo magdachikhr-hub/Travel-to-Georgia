@@ -3,7 +3,8 @@ import useServices from "../hooks/useServices";
 import TourCard from "../components/TourCard";
 import ServiceCard from "../components/ServiceCard";
 import Reviews from "../components/Reviews";
-
+import TourCardSkeleton from "../components/loaders/TourCardSkeleton";
+import ServiceCardSkeleton from "../components/loaders/ServiceCardSkeleton";
 function TourPackages() {
   const { tours, loading: toursLoading, error: toursError } = useTours();
   const {
@@ -19,7 +20,17 @@ function TourPackages() {
           Tour Packages
         </h2>
         {toursLoading ? (
-          <p>Loading tours…</p>
+          <div className="grid grid-cols-[repeat(auto-fit,270px)] justify-center gap-x-11 lg:gap-x-8 gap-y-10 min-[1172px]:grid-cols-[repeat(4,260px)]">
+            <TourCardSkeleton />
+            <TourCardSkeleton />
+            <TourCardSkeleton />
+            <TourCardSkeleton />
+            <TourCardSkeleton />
+            <TourCardSkeleton />
+            <TourCardSkeleton />
+            <TourCardSkeleton />
+            <TourCardSkeleton />
+          </div>
         ) : toursError ? (
           <p className="text-red-600">Could not load tours.</p>
         ) : (
@@ -40,7 +51,12 @@ function TourPackages() {
           Services
         </h2>
         {servicesLoading ? (
-          <p>Loading services…</p>
+          <div className=" grid max-w-275 grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
+            <ServiceCardSkeleton />
+            <ServiceCardSkeleton />
+            <ServiceCardSkeleton />
+            <ServiceCardSkeleton />
+          </div>
         ) : servicesError ? (
           <p className="text-red-600">Could not load services.</p>
         ) : (

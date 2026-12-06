@@ -413,7 +413,6 @@ function Details({ table }: DetailsProps) {
           key={item.id}
           item={item}
           table={table}
-          userId={bookingUserId}
           allowedWeekdays={toWeekdayNumbers(item.days)}
           initialDate={date}
           initialTime={time}

@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import type { DetailsItem } from "../../types/details";
 import { toISODate } from "../../utils/dates";
+import { supabase } from "../lib/supabaseClient";
 
 interface BookingModalProps {
   item: DetailsItem;
   table: "tours" | "services";
-  userId: string;
   allowedWeekdays: number[];
   initialDate: Date | null;
   initialTime: string;
@@ -40,7 +40,6 @@ function formatDate(date: Date): string {
 function BookingModal({
   item,
   table,
-  userId,
   allowedWeekdays,
   initialDate,
   initialTime,
@@ -52,6 +51,8 @@ function BookingModal({
   );
   const [time, setTime] = useState(initialTime);
   const [tickets, setTickets] = useState(1);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
 
   const dates = getAvailableDates(allowedWeekdays);
   const date = dates.find((d) => toISODate(d) === selectedDate);
@@ -69,19 +70,30 @@ function BookingModal({
     };
   }, []);
 
-  const handlePurchase = () => {
-    console.log("Booking:", {
-      user_id: userId,
-      table,
-      item_id: item.id,
-      name: item.name,
-      date: selectedDate,
-      time,
-      tickets,
-      price: item.price,
-      total,
-      currency,
-    });
+  const handlePurchase = async () => {
+    setSaving(true);
+    setSaveError("");
+
+    const { data, error } = await supabase
+      .from("bookings")
+      .insert({
+        item_table: table,
+        item_id: item.id,
+        booking_date: selectedDate,
+        booking_time: time,
+        tickets,
+      })
+      .select()
+      .single();
+
+    setSaving(false);
+
+    if (error) {
+      setSaveError(error.message);
+      return;
+    }
+
+    console.log("Booking saved:", data);
     onPurchase();
   };
 
@@ -199,11 +211,25 @@ function BookingModal({
 
               <label className="block text-[15px] text-[#333333]">
                 How many tickets?
-                <div className="relative mt-2">
+                <div className="relative mt-3">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#999999"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+                  >
+                    <circle cx="9" cy="8" r="3.5" />
+                    <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
+                    <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.6 3.5 2.6 3.5 5.6" />
+                  </svg>
+
                   <select
                     value={tickets}
                     onChange={(e) => setTickets(Number(e.target.value))}
-                    className="h-11 w-full appearance-none rounded-[10px] border border-[#ececec] bg-white px-4 pr-10 text-[13px] text-[#333333] focus:outline-2 focus:outline-[#FA8B02]"
+                    className="h-11 w-full cursor-pointer appearance-none rounded-md border border-[#e6e6e6] bg-white pl-9 pr-10 text-[13px] text-[#333333] focus:outline-2 focus:outline-[#FA8B02]"
                   >
                     {Array.from({ length: maxTickets }, (_, i) => i + 1).map(
                       (n) => (
@@ -302,13 +328,17 @@ function BookingModal({
                 </span>
               </div>
 
+              {saveError && (
+                <p className="mb-2 text-[12px] text-red-500">{saveError}</p>
+              )}
+
               <button
                 type="button"
                 onClick={handlePurchase}
-                disabled={!canPurchase}
+                disabled={!canPurchase || saving}
                 className="h-9 w-full cursor-pointer rounded-[50px] bg-[#FA8B02] text-[13px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Purchase
+                {saving ? "Saving..." : "Purchase"}
               </button>
             </div>
           </div>

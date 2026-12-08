@@ -3,7 +3,8 @@ import useTours from "../hooks/useTours";
 import Calendar from "./common/Calendar";
 import { toISODate, toWeekdayNumbers } from "../utils/dates";
 import { useTranslation } from "react-i18next";
-
+import { useLang } from "../i18n/useLang";
+import { localize, localizeList } from "../utils/localize";
 type FieldName = "tour" | "people" | "date";
 
 export interface SearchValues {
@@ -49,15 +50,16 @@ function OptionList({ options, value, onSelect }: OptionListProps) {
 export default function SearchForm({ onSearch }: SearchFormProps) {
   const { tours, loading, error } = useTours();
   const { t } = useTranslation();
+  const lang = useLang();
   const months = t("calendar.months", { returnObjects: true }) as string[];
   const [openDropdown, setOpenDropdown] = useState<FieldName | null>(null);
-  const [tourName, setTourName] = useState<string>("");
+  const [tourId, setTourId] = useState<string | null>(null);
   const [people, setPeople] = useState<number | null>(null);
   const [date, setDate] = useState<Date | null>(null);
 
-  const selectedTour = tours.find((t) => t.name === tourName) ?? null;
+  const selectedTour = tours.find((tour) => tour.id === tourId) ?? null;
+  const tourName = selectedTour ? localize(selectedTour, "name", lang) : "";
   const allowedWeekdays = toWeekdayNumbers(selectedTour?.days ?? null);
-
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
@@ -138,10 +140,13 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
               </p>
             ) : (
               <OptionList
-                options={tours.map((tour) => tour.name)}
+                options={tours.map((tour) => localize(tour, "name", lang))}
                 value={tourName}
                 onSelect={(name) => {
-                  setTourName(name);
+                  const tour = tours.find(
+                    (x) => localize(x, "name", lang) === name,
+                  );
+                  setTourId(tour?.id ?? null);
                   setPeople(null);
                   setDate(null);
                   setOpenDropdown(null);
@@ -282,7 +287,8 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
                   }}
                 />
                 <p className="m-0 border-t border-[#e6e6e6] px-4 py-2.5 text-[12px] text-[#8a8a8a]">
-                  {t("search.runsOn")} {selectedTour.days?.join(", ")}
+                  {t("search.runsOn")}{" "}
+                  {localizeList(selectedTour, "days", lang).join(", ")}{" "}
                 </p>
               </>
             ) : (

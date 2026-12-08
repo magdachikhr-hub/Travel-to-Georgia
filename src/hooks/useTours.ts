@@ -13,7 +13,7 @@ function UseTours() {
         const { data, error } = await supabase
           .from("tours")
           .select(
-            "id, name, description, price, currency, days, duration_hours, max_people, image_url",
+            "id, name, name_ka, description, description_ka, price, currency, days, days_ka, duration_hours, max_people, image_url",
           )
           .order("name");
 

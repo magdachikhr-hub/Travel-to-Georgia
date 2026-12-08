@@ -1,7 +1,9 @@
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { Tour } from "../types/tours";
 import ReadMore from "./common/ReadMore";
+import LocalizedLink from "./common/LocalizedLink";
+import { useLang } from "../i18n/useLang";
+import { localize } from "../utils/localize";
 
 interface TourCardProps {
   tour: Tour;
@@ -11,7 +13,11 @@ interface TourCardProps {
 
 function TourCard({ tour, to, showReadMore = false }: TourCardProps) {
   const { t } = useTranslation();
+  const lang = useLang();
   const [beforePrice, afterPrice] = t("tourCard.fromPrice").split("{price}");
+
+  const name = localize(tour, "name", lang);
+  const description = localize(tour, "description", lang);
 
   const dayName = (day: string, short = false) =>
     t(`days.${short ? "short." : ""}${day.trim().toLowerCase()}`, {
@@ -34,7 +40,7 @@ function TourCard({ tour, to, showReadMore = false }: TourCardProps) {
       {tour.image_url ? (
         <img
           src={tour.image_url}
-          alt={tour.name}
+          alt={name}
           className="h-81.25 w-67.5 rounded-2xl object-cover"
         />
       ) : (
@@ -43,23 +49,23 @@ function TourCard({ tour, to, showReadMore = false }: TourCardProps) {
 
       <h3 className="mt-3 line-clamp-2 h-12 text-[18px] font-bold leading-6 text-[#3b3b3b]">
         {to ? (
-          <Link
+          <LocalizedLink
             to={to}
             className="text-inherit no-underline hover:text-[#f7900a]"
           >
-            {tour.name}
-          </Link>
+            {name}
+          </LocalizedLink>
         ) : (
-          tour.name
+          name
         )}
       </h3>
 
-      <p className="mt-2 flex h-7 items-baseline gap-2 text-[14px] text-[#3b3b3b]">
-        {beforePrice.trim()}
+      <p className="mt-2 flex h-7 items-baseline text-[14px] text-[#3b3b3b]">
+        <span className="whitespace-pre">{beforePrice}</span>
         <span className="text-[20px] font-bold text-[#f7900a]">
           {tour.price} {tour.currency}
         </span>
-        {afterPrice?.trim()}
+        <span className="whitespace-pre">{afterPrice}</span>
       </p>
       <div className="mt-2 flex h-4 items-center justify-between gap-2 text-[11px] font-semibold uppercase text-[#f7900a]">
         <span className="flex min-w-0 items-center gap-1">
@@ -99,7 +105,7 @@ function TourCard({ tour, to, showReadMore = false }: TourCardProps) {
       </div>
 
       <p className="mt-2 line-clamp-3 h-13.5 text-[14px] leading-4.5 text-[#555]">
-        {tour.description}
+        {description}
       </p>
 
       {to && showReadMore && <ReadMore to={to} />}

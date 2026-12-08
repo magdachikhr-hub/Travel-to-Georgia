@@ -2,6 +2,7 @@ import { useState } from "react";
 import useTours from "../hooks/useTours";
 import Calendar from "./common/Calendar";
 import { toISODate, toWeekdayNumbers } from "../utils/dates";
+import { useTranslation } from "react-i18next";
 
 type FieldName = "tour" | "people" | "date";
 
@@ -47,7 +48,8 @@ function OptionList({ options, value, onSelect }: OptionListProps) {
 
 export default function SearchForm({ onSearch }: SearchFormProps) {
   const { tours, loading, error } = useTours();
-
+  const { t } = useTranslation();
+  const months = t("calendar.months", { returnObjects: true }) as string[];
   const [openDropdown, setOpenDropdown] = useState<FieldName | null>(null);
   const [tourName, setTourName] = useState<string>("");
   const [people, setPeople] = useState<number | null>(null);
@@ -99,14 +101,16 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
             >
               <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
             </svg>
-            Tour
+            {t("search.tour")}
           </span>
           <span
             className={`flex items-center gap-4 pl-7 text-[16px] ${
               tourName ? "text-[#f7900a]" : "text-[#9a9a9a]"
             }`}
           >
-            <span className="truncate">{tourName || "Select Tour"}</span>
+            <span className="truncate">
+              {tourName || t("search.selectTour")}
+            </span>
             <svg
               width="16"
               height="16"
@@ -126,15 +130,15 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
           <div className="absolute left-0 top-[calc(100%+6px)] z-30 w-full overflow-hidden rounded-[10px] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.18)] lg:w-max lg:min-w-full lg:max-w-90">
             {loading ? (
               <p className="m-0 px-5 py-3 text-[14px] text-[#8a8a8a]">
-                Loading tours…
+                {t("search.loading")}
               </p>
             ) : error ? (
               <p className="m-0 px-5 py-3 text-[14px] text-red-600">
-                Could not load tours: {error}
+                {t("search.loadError")}
               </p>
             ) : (
               <OptionList
-                options={tours.map((t) => t.name)}
+                options={tours.map((tour) => tour.name)}
                 value={tourName}
                 onSelect={(name) => {
                   setTourName(name);
@@ -171,7 +175,7 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
               <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
               <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.6 3.5 2.6 3.5 5.6" />
             </svg>
-            Number of people
+            {t("search.people")}
           </span>
           <span
             className={`flex items-center gap-4 pl-7 text-[16px] ${
@@ -179,7 +183,7 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
             }`}
           >
             <span className="truncate">
-              {people ? String(people) : "Choose number"}
+              {people ? String(people) : t("search.chooseNumber")}
             </span>
             <svg
               width="16"
@@ -209,7 +213,7 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
               />
             ) : (
               <p className="m-0 whitespace-nowrap px-5 py-3 text-[14px] text-[#8a8a8a]">
-                Choose a tour first
+                {t("search.chooseTourFirst")}
               </p>
             )}
           </div>
@@ -237,7 +241,7 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
               <rect x="3" y="4" width="18" height="17" rx="2" />
               <path d="M3 9h18M8 2v4M16 2v4" />
             </svg>
-            Date
+            {t("search.date")}
           </span>
           <span
             className={`flex items-center gap-4 pl-7 text-[16px] ${
@@ -246,12 +250,8 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
           >
             <span className="truncate">
               {date
-                ? date.toLocaleDateString("en-US", {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  })
-                : "Choose Date"}
+                ? `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`
+                : t("search.chooseDate")}
             </span>
             <svg
               width="16"
@@ -282,12 +282,12 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
                   }}
                 />
                 <p className="m-0 border-t border-[#e6e6e6] px-4 py-2.5 text-[12px] text-[#8a8a8a]">
-                  Runs on: {selectedTour.days?.join(", ")}
+                  {t("search.runsOn")} {selectedTour.days?.join(", ")}
                 </p>
               </>
             ) : (
               <p className="m-0 whitespace-nowrap px-5 py-3 text-[14px] text-[#8a8a8a]">
-                Choose a tour first
+                {t("search.chooseTourFirst")}
               </p>
             )}
           </div>
@@ -295,7 +295,7 @@ export default function SearchForm({ onSearch }: SearchFormProps) {
       </div>
       <button
         type="submit"
-        aria-label="Search tours"
+        aria-label={t("search.submit")}
         className="mt-3 grid h-14 w-full flex-none cursor-pointer place-items-center rounded-xl border-0 bg-[#f7900a] text-white hover:brightness-110 lg:ml-3 lg:mt-0 lg:w-14 lg:self-center"
       >
         <svg

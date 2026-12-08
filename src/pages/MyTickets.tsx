@@ -3,6 +3,8 @@ import { supabase } from "../components/lib/supabaseClient";
 import type { Booking } from "../types/booking";
 import PopularTours from "../components/PopularTours";
 import TicketsLoading from "../components/loaders/TicketsLoading";
+import { useTranslation } from "react-i18next";
+
 function formatDate(value: string): string {
   return new Date(`${value}T00:00:00`)
     .toLocaleDateString("en-GB", {
@@ -28,6 +30,7 @@ function MyTickets() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const { t } = useTranslation();
 
   useEffect(() => {
     const loadBookings = async () => {
@@ -46,13 +49,13 @@ function MyTickets() {
 
   return (
     <main className="mx-auto mt-25 min-h-screen max-w-295 px-6 py-8 lg:mt-30 lg:px-7.5 lg:py-10">
-      <h1 className="text-[24px] font-extrabold text-[#333333]">My Tickets</h1>
+      <h1 className="text-[24px] font-extrabold text-[#333333]">
+        {t("myTickets.title")}
+      </h1>
 
       {loading && <TicketsLoading />}
       {error && (
-        <p className="mt-6 text-[14px] text-red-600">
-          Could not load your tickets.
-        </p>
+        <p className="mt-6 text-[14px] text-red-600">{t("myTickets.error")}</p>
       )}
       {!loading && !error && bookings.length === 0 && (
         <div className="mb-25 mt-10 flex flex-col items-center text-center lg:mb-35">
@@ -63,10 +66,13 @@ function MyTickets() {
       {bookings.length > 0 && (
         <div className="mt-7 rounded-2xl border border-[#eeeeee] px-3 mb-25 lg:mb-35">
           <div className="hidden grid-cols-[2fr_1fr_0.7fr_0.7fr] gap-4 border-b border-[#eeeeee] px-2 py-5 text-[14px] text-[#858585] md:grid">
-            <span>Tour Name</span>
-            <span className="md:ml-2">Payment Method</span>
-            <span>Price</span>
-            <span>Status</span>
+            <span> {t("myTickets.tourName")}</span>
+            <span className="md:ml-2">
+              {" "}
+              <span className="md:ml-2"> {t("myTickets.paymentMethod")}</span>
+            </span>
+            <span>{t("myTickets.price")}</span>
+            <span>{t("myTickets.status")}</span>
           </div>
 
           {bookings.map((booking) => {
@@ -121,7 +127,9 @@ function MyTickets() {
                 </div>
 
                 <p className="flex items-center gap-2 md:ml-2">
-                  <span className="text-[#858585] md:hidden">Payment: </span>
+                  <span className="text-[#858585] md:hidden">
+                    {t("myTickets.payment")}
+                  </span>
                   {!booking.payment_method && (
                     <svg
                       width="40"
@@ -148,12 +156,14 @@ function MyTickets() {
                     </svg>
                   )}
                   <span className="text-[15px]">
-                    {booking.payment_method ?? "Credit Card"}
+                    {booking.payment_method ?? t("myTickets.creditCard")}
                   </span>
                 </p>
 
                 <p>
-                  <span className="text-[#858585] md:hidden">Price: </span>
+                  <span className="text-[#858585] md:hidden">
+                    {t("myTickets.price")}
+                  </span>
                   {Number(booking.total).toFixed(2)} {booking.currency}
                 </p>
 
@@ -172,7 +182,7 @@ function MyTickets() {
                       d={ended ? "M8 15l3 3 5-5" : "M8 15h8M13 12l3 3-3 3"}
                     />
                   </svg>
-                  {ended ? "Ended" : "Upcoming"}
+                  {ended ? t("myTickets.ended") : t("myTickets.upcoming")}
                 </p>
               </div>
             );

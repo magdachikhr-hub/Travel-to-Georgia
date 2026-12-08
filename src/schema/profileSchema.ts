@@ -4,13 +4,13 @@ export const profileSchema = yup.object({
   fullName: yup
     .string()
     .trim()
-    .required("Name and surname are required")
-    .matches(/^\S+(\s+\S+)+$/, "Enter both your name and surname"),
+    .required("profile.errors.nameRequired")
+    .matches(/^\S+(\s+\S+)+$/, "profile.errors.nameFormat"),
   email: yup
     .string()
     .trim()
-    .required("Email is required")
-    .email("Enter a valid email address"),
+    .required("profile.errors.emailRequired")
+    .email("profile.errors.emailInvalid"),
 });
 
 export type ProfileFormData = yup.InferType<typeof profileSchema>;

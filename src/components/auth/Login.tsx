@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { loginSchema, type LoginFormData } from "../../schema/loginSchema";
+import { useTranslation } from "react-i18next";
 import { supabase } from "../lib/supabaseClient";
 
 interface LoginProps {
@@ -10,6 +11,7 @@ interface LoginProps {
 }
 
 function Login({ onClose, onSignUpClick }: LoginProps) {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState("");
 
@@ -65,12 +67,12 @@ function Login({ onClose, onSignUpClick }: LoginProps) {
               id="login-title"
               className="text-[25px] font-bold text-[#333333]"
             >
-              Login
+              {t("login.title")}
             </h2>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close"
+              aria-label={t("common.close")}
               className="text-[24px] leading-none text-[#999999] hover:text-black cursor-pointer"
             >
               &times;
@@ -83,19 +85,19 @@ function Login({ onClose, onSignUpClick }: LoginProps) {
                 htmlFor="email"
                 className="block mb-1.5 text-[14px] text-[#555555]"
               >
-                Email Address
+                {t("login.emailLabel")}
               </label>
               <input
                 id="email"
                 type="email"
                 autoComplete="email"
-                placeholder="Enter your email address"
+                placeholder={t("login.emailPlaceholder")}
                 className="w-full h-9.5 border border-[#E5E5E5] rounded-lg px-4 text-[13px] text-black outline-none placeholder:text-[#9A9A9A] focus:border-[#FA8B02]"
                 {...register("email")}
               />
               {errors.email && (
                 <p className="mt-1 text-[12px] text-red-500">
-                  {errors.email.message}
+                  {t(errors.email.message ?? "")}
                 </p>
               )}
             </div>
@@ -105,21 +107,25 @@ function Login({ onClose, onSignUpClick }: LoginProps) {
                 htmlFor="password"
                 className="block mb-1.5 text-[14px] text-[#555555]"
               >
-                Password
+                {t("login.passwordLabel")}
               </label>
               <div className="relative">
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
                   autoComplete="current-password"
-                  placeholder="Enter your password"
+                  placeholder={t("login.passwordPlaceholder")}
                   className="w-full h-9.5 border border-[#E5E5E5] rounded-lg px-4 text-[13px] text-black outline-none placeholder:text-[#9A9A9A] focus:border-[#FA8B02] pr-11"
                   {...register("password")}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={
+                    showPassword
+                      ? t("common.hidePassword")
+                      : t("common.showPassword")
+                  }
                   className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#666666] cursor-pointer"
                 >
                   <svg
@@ -138,7 +144,7 @@ function Login({ onClose, onSignUpClick }: LoginProps) {
               </div>
               {errors.password && (
                 <p className="mt-1 text-[12px] text-red-500">
-                  {errors.password.message}
+                  {t(errors.password.message ?? "")}
                 </p>
               )}
             </div>
@@ -148,7 +154,7 @@ function Login({ onClose, onSignUpClick }: LoginProps) {
                 type="button"
                 className="text-[11px] text-[#555555] cursor-pointer"
               >
-                Forgot your password?
+                {t("login.forgot")}
               </button>
             </div>
 
@@ -161,11 +167,13 @@ function Login({ onClose, onSignUpClick }: LoginProps) {
               disabled={isSubmitting}
               className="w-full h-9.5 rounded-[50px] bg-[#FA8B02] text-white text-[15px] font-semibold cursor-pointer disabled:opacity-60"
             >
-              {isSubmitting ? "Signing in..." : "Sign In"}
+              {isSubmitting ? t("login.submitting") : t("login.submit")}
             </button>
           </form>
 
-          <p className="my-1.5 text-center text-[12px] text-[#999999]">or</p>
+          <p className="my-1.5 text-center text-[12px] text-[#999999]">
+            {t("common.or")}
+          </p>
 
           <button
             type="button"
@@ -176,17 +184,17 @@ function Login({ onClose, onSignUpClick }: LoginProps) {
               alt=""
               className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5"
             />
-            Sign In with Google
+            {t("login.google")}
           </button>
 
           <p className="mt-4 text-center text-[12px] text-[#333333]">
-            Don't have an account?
+            {t("login.noAccount")}{" "}
             <button
               type="button"
               onClick={onSignUpClick}
               className="font-semibold text-[#FA8B02] cursor-pointer"
             >
-              Sign Up
+              {t("login.signUpLink")}
             </button>
           </p>
         </div>

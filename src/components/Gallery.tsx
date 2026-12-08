@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import CarouselArrows from "./common/CarouselArrows";
+import { useTranslation } from "react-i18next";
 
 interface GalleryProps {
   images: string[];
@@ -7,6 +8,7 @@ interface GalleryProps {
 
 function Gallery({ images }: GalleryProps) {
   const rowRef = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation();
 
   const slides: string[][] = [];
   for (let i = 0; i < images.length; i += 4) {
@@ -41,8 +43,9 @@ function Gallery({ images }: GalleryProps) {
   return (
     <section className="mt-14 lg:mt-21.5">
       <div className="mb-6 flex items-center justify-between">
-        <h2 className="m-0 text-[22px] font-bold text-[#333333]">Gallery</h2>
-
+        <h2 className="m-0 text-[22px] font-bold text-[#333333]">
+          {t("gallery.title")}
+        </h2>
         {images.length > 1 && (
           <div className={slides.length > 1 ? "" : "md:hidden"}>
             <CarouselArrows

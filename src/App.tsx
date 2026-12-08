@@ -11,6 +11,24 @@ import ProtectedRoute from "./components/auth/ProtectedRoute";
 import MyTickets from "./pages/MyTickets.tsx";
 import Details from "./pages/Details.tsx";
 import Profile from "./pages/Profile.tsx";
+import { LANGUAGES } from "./i18n";
+import LangLayout from "./components/common/LangLayout.tsx";
+import LangRedirect from "./components/common/LangRedirect.tsx";
+
+const pages = (
+  <>
+    <Route index element={<Home></Home>}></Route>
+    <Route path="about-us" element={<AboutUs></AboutUs>}></Route>
+    <Route path="tour-packages" element={<TourPackages></TourPackages>}></Route>
+    <Route path="contact-us" element={<ContactUs></ContactUs>}></Route>
+    <Route element={<ProtectedRoute />}>
+      <Route path="my-tickets" element={<MyTickets></MyTickets>} />
+      <Route path="profile" element={<Profile />} />
+    </Route>
+    <Route path="tour-packages/:id" element={<Details table="tours" />} />
+    <Route path="services/:id" element={<Details table="services" />} />
+  </>
+);
 
 function App() {
   return (
@@ -19,19 +37,13 @@ function App() {
       <Header />
 
       <Routes>
-        <Route path="/" element={<Home></Home>}></Route>
-        <Route path="/about-us" element={<AboutUs></AboutUs>}></Route>
-        <Route
-          path="/tour-packages"
-          element={<TourPackages></TourPackages>}
-        ></Route>
-        <Route path="/contact-us" element={<ContactUs></ContactUs>}></Route>
-        <Route element={<ProtectedRoute />}>
-          <Route path="/my-tickets" element={<MyTickets></MyTickets>} />
-        </Route>
-        <Route path="/tour-packages/:id" element={<Details table="tours" />} />
-        <Route path="/services/:id" element={<Details table="services" />} />
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/" element={<LangRedirect />} />
+        {LANGUAGES.map((lang) => (
+          <Route key={lang} path={lang} element={<LangLayout lang={lang} />}>
+            {pages}
+          </Route>
+        ))}
+        <Route path="*" element={<LangRedirect />} />
       </Routes>
       <Footer />
     </>

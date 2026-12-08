@@ -1,12 +1,15 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 function ReadMore({ to }: { to: string }) {
+  const { t } = useTranslation();
+
   return (
     <Link
       to={to}
       className=" inline-flex items-center gap-2 text-[13px] font-medium text-[#f7900a] no-underline hover:brightness-110"
     >
-      Read More
+      {t("common.readMore")}
       <svg
         width="16"
         height="16"

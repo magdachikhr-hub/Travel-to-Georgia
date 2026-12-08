@@ -1,10 +1,13 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 interface SuccessModalProps {
   onClose: () => void;
 }
 
 function SuccessModal({ onClose }: SuccessModalProps) {
+  const { t } = useTranslation();
+
   useEffect(() => {
     const previousOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
@@ -39,7 +42,7 @@ function SuccessModal({ onClose }: SuccessModalProps) {
         </svg>
 
         <h2 id="success-title" className="mt-4 text-[22px] font-bold">
-          Purchased successfully!
+          {t("success.title")}
         </h2>
 
         <button
@@ -47,7 +50,7 @@ function SuccessModal({ onClose }: SuccessModalProps) {
           onClick={onClose}
           className="mt-6 h-10 w-32 cursor-pointer rounded-[50px] bg-white text-[14px] font-semibold text-green-700"
         >
-          Close
+          {t("common.close")}
         </button>
       </div>
     </div>

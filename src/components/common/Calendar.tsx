@@ -1,7 +1,6 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { isSameDay } from "../../utils/dates";
-
-const WEEKDAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
 
 interface CalendarProps {
   value: Date | null;
@@ -16,6 +15,13 @@ function Calendar({
   allowedWeekdays,
   onSelect,
 }: CalendarProps) {
+  const { t } = useTranslation();
+
+  const months = t("calendar.months", { returnObjects: true }) as string[];
+  const weekdayLetters = t("calendar.weekdays", {
+    returnObjects: true,
+  }) as string[];
+
   const [viewMonth, setViewMonth] = useState(() => {
     const start = value ?? minDate;
     return new Date(start.getFullYear(), start.getMonth(), 1);
@@ -24,10 +30,8 @@ function Calendar({
   const year = viewMonth.getFullYear();
   const month = viewMonth.getMonth();
 
-  const title = viewMonth.toLocaleString("en-US", {
-    month: "long",
-    year: "numeric",
-  });
+  // "December 2026" / "დეკემბერი 2026"
+  const title = `${months[month]} ${year}`;
 
   const firstWeekday = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -39,14 +43,7 @@ function Calendar({
 
   const isFirstMonth =
     year === minDate.getFullYear() && month === minDate.getMonth();
-  console.log(
-    "allowed:",
-    allowedWeekdays,
-    "| minDate:",
-    minDate.toString(),
-    "| first cell:",
-    cells.find((c) => c)?.toString(),
-  );
+
   return (
     <div className="w-67.5 px-4 pb-3.5 pt-4.5">
       <div className="mb-3.5 flex items-center justify-between">
@@ -57,7 +54,7 @@ function Calendar({
             disabled={isFirstMonth}
             onClick={() => setViewMonth(new Date(year, month - 1, 1))}
             className="h-7 w-7 cursor-pointer rounded-full border-0 bg-transparent hover:bg-[#fff4e5] disabled:cursor-not-allowed disabled:opacity-30"
-            aria-label="Previous month"
+            aria-label={t("calendar.previousMonth")}
           >
             ‹
           </button>
@@ -65,7 +62,7 @@ function Calendar({
             type="button"
             onClick={() => setViewMonth(new Date(year, month + 1, 1))}
             className="h-7 w-7 cursor-pointer rounded-full border-0 bg-transparent hover:bg-[#fff4e5]"
-            aria-label="Next month"
+            aria-label={t("calendar.nextMonth")}
           >
             ›
           </button>
@@ -73,7 +70,7 @@ function Calendar({
       </div>
 
       <div className="grid grid-cols-7 justify-items-center gap-y-1.5">
-        {WEEKDAY_LETTERS.map((letter, i) => (
+        {weekdayLetters.map((letter, i) => (
           <span
             key={i}
             className="pb-1 text-[10px] font-semibold text-[#8a8a8a]"

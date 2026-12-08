@@ -2,12 +2,15 @@ import { useRef, useState } from "react";
 import useTours from "../hooks/useTours";
 import CarouselArrows from "./common/CarouselArrows";
 import TourCard from "./TourCard";
-import PopularToursLoading from "./loaders/PopularToursLoading ";
+import PopularToursLoading from "./loaders/PopularToursLoading";
+import { useTranslation } from "react-i18next";
+
 function PopularTours() {
   const { tours, loading, error } = useTours();
   const rowRef = useRef<HTMLDivElement>(null);
   const [canGoBack, setCanGoBack] = useState(false);
   const [canGoForward, setCanGoForward] = useState(true);
+  const { t } = useTranslation();
 
   const CARD_STEP = 284;
 
@@ -27,13 +30,13 @@ function PopularTours() {
 
   if (loading) return <PopularToursLoading></PopularToursLoading>;
   if (error)
-    return <p className="p-6 text-red-600">Could not load tours: {error}</p>;
+    return <p className="p-6 text-red-600">{t("popular.loadError")}</p>;
 
   return (
     <section className="mx-auto max-w-295 my-20 lg:mt-27.5 md:mt-20 px-7.5">
       <div className="flex items-center justify-between mb-15">
         <h2 className="md:text-[28px] text-[22px] font-bold text-[#333333]">
-          Explore Our Popular Destinations
+          {t("popular.title")}
         </h2>
 
         <CarouselArrows

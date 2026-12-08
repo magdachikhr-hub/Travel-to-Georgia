@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import type { User } from "@supabase/supabase-js";
@@ -18,6 +19,7 @@ async function deleteStoredPicture(url?: string) {
 }
 
 function Profile() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [user, setUser] = useState<User | null>(null);
@@ -67,11 +69,11 @@ function Profile() {
     setImageError("");
 
     if (!ALLOWED_TYPES.includes(file.type)) {
-      setImageError("Please choose a JPG, PNG or WebP image.");
+      setImageError(t("profile.imageType"));
       return;
     }
     if (file.size > MAX_SIZE) {
-      setImageError("The image must be smaller than 2 MB.");
+      setImageError(t("profile.imageSize"));
       return;
     }
 
@@ -90,7 +92,6 @@ function Profile() {
 
     const { data } = supabase.storage.from("avatars").getPublicUrl(path);
 
-    
     const { error: updateError } = await supabase.auth.updateUser({
       data: { avatar_url: data.publicUrl },
     });
@@ -135,7 +136,7 @@ function Profile() {
     const emailChanged = formData.email !== shownEmail;
 
     if (!nameChanged && !emailChanged) {
-      setMessage("There are no changes to save.");
+      setMessage(t("profile.noChanges"));
       return;
     }
 
@@ -153,9 +154,7 @@ function Profile() {
     }
 
     setMessage(
-      data.user.new_email
-        ? "Saved. We sent a confirmation link to your new email, and it will change once you confirm it."
-        : "Your changes were saved.",
+      data.user.new_email ? t("profile.savedEmailPending") : t("profile.saved"),
     );
   };
 
@@ -171,13 +170,15 @@ function Profile() {
 
   return (
     <main className="mx-auto mt-25 min-h-screen max-w-295 px-6 py-8 lg:mt-30 lg:px-7.5 lg:py-10">
-      <h1 className="text-[24px] font-extrabold text-[#333333]">Profile</h1>
+      <h1 className="text-[24px] font-extrabold text-[#333333]">
+        {t("profile.title")}
+      </h1>
 
       <div className="mt-8 flex h-35 w-35 items-center justify-center overflow-hidden rounded-full border border-[#e6e6e6] bg-white">
         {avatarUrl ? (
           <img
             src={avatarUrl}
-            alt="Your profile"
+            alt={t("profile.imageAlt")}
             className="h-full w-full object-cover"
           />
         ) : (
@@ -202,7 +203,7 @@ function Profile() {
           disabled={uploading || removing}
           className="h-10 cursor-pointer rounded-[50px] bg-[#FA8B02] px-6 text-[14px] font-semibold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {uploading ? "Uploading..." : "Upload profile image"}
+          {uploading ? t("profile.uploading") : t("profile.upload")}
         </button>
 
         {avatarUrl && (
@@ -212,7 +213,7 @@ function Profile() {
             disabled={uploading || removing}
             className="h-10 cursor-pointer rounded-[50px] border border-[#cccccc] bg-white px-6 text-[14px] font-semibold text-[#333333] hover:bg-[#f5f5f5] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {removing ? "Removing..." : "Remove profile image"}
+            {removing ? t("profile.removing") : t("profile.remove")}
           </button>
         )}
       </div>
@@ -231,7 +232,7 @@ function Profile() {
               htmlFor="fullName"
               className="block text-[15px] text-[#333333]"
             >
-              Name
+              {t("profile.name")}
             </label>
             <input
               id="fullName"
@@ -242,14 +243,14 @@ function Profile() {
             />
             {errors.fullName && (
               <p className="mt-1 text-[12px] text-red-500">
-                {errors.fullName.message}
+                {t(errors.fullName.message ?? "")}
               </p>
             )}
           </div>
 
           <div>
             <label htmlFor="email" className="block text-[15px] text-[#333333]">
-              Email
+              {t("profile.email")}
             </label>
             <input
               id="email"
@@ -260,7 +261,7 @@ function Profile() {
             />
             {errors.email && (
               <p className="mt-1 text-[12px] text-red-500">
-                {errors.email.message}
+                {t(errors.email.message ?? "")}
               </p>
             )}
           </div>
@@ -279,14 +280,14 @@ function Profile() {
             disabled={isSubmitting}
             className="h-10 cursor-pointer rounded-[50px] bg-[#199c08] px-8 text-[14px] font-semibold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isSubmitting ? "Saving..." : "Save changes"}
+            {isSubmitting ? t("profile.saving") : t("profile.save")}
           </button>
           <button
             type="button"
             onClick={handleLogout}
             className="h-10 cursor-pointer rounded-[50px] border border-[#cc0000] bg-white px-8 text-[14px] font-semibold text-[#cc0000] hover:bg-[#cc0000] hover:text-white"
           >
-            Logout
+            {t("profile.logout")}
           </button>
         </div>
       </form>

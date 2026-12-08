@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+import LocalizedLink from "./common/LocalizedLink";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useTranslation } from "react-i18next";
 import SignUp from "./auth/SignUp";
 import Login from "./auth/Login";
 import UserMenu from "./auth/UserMenu";
@@ -7,6 +9,7 @@ import { supabase } from "./lib/supabaseClient";
 import type { Session } from "@supabase/supabase-js";
 
 function Header() {
+  const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [signUpOpen, setSignUpOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
@@ -59,35 +62,39 @@ function Header() {
       )}
       <header className=" h-27 fixed top-0 left-0 w-full z-50 border-b border-white/30 flex items-center md:justify-around justify-between px-12.5 md:px-0 ">
         <div className="absolute inset-0 bg-white/40 backdrop-blur-md -z-10" />
-        <Link to="/" className="cursor-pointer">
-          <img src="/logo_georgia2.png" alt="Home" className="w-20 h-22.5" />
-        </Link>
+        <LocalizedLink to="/" className="cursor-pointer">
+          <img
+            src="/logo_georgia2.png"
+            alt={t("nav.home")}
+            className="w-20 h-22.5"
+          />
+        </LocalizedLink>
         <div className="flex items-center justify-between">
           <nav className=" lg:gap-10 gap-7.5   hidden md:flex text-[15px] lg:text-[17px] font-medium text-black ">
-            <Link
+            <LocalizedLink
               to={"/"}
               className="hover:text-[#FA8B02] active:text-[#FA8B02]"
             >
-              Home
-            </Link>
-            <Link
+              {t("nav.home")}
+            </LocalizedLink>
+            <LocalizedLink
               to={"/about-us"}
               className="hover:text-[#FA8B02] active:text-[#FA8B02]"
             >
-              About Us
-            </Link>
-            <Link
+              {t("nav.aboutUs")}
+            </LocalizedLink>
+            <LocalizedLink
               to={"/tour-packages"}
               className="hover:text-[#FA8B02] active:text-[#FA8B02]"
             >
-              Tour Packages
-            </Link>
-            <Link
+              {t("nav.tourPackages")}
+            </LocalizedLink>
+            <LocalizedLink
               to={"/contact-us"}
               className="hover:text-[#FA8B02] active:text-[#FA8B02]"
             >
-              Contact Us
-            </Link>
+              {t("nav.contactUs")}
+            </LocalizedLink>
           </nav>
           <button
             className="md:hidden order-2 md:order-0 ml-3"
@@ -102,39 +109,20 @@ function Header() {
             </svg>
           </button>
           <div className="flex items-center order-1 md:order-0 lg:ml-41.75 md:ml-15 text-[15px] lg:text-[17px] font-medium text-black">
-            <button className="flex items-center ">
-              Eng
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <g opacity="0.6">
-                  <path
-                    d="M15.4168 7.2915L10.0002 12.7082L4.5835 7.2915"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    stroke="black"
-                  />
-                </g>
-              </svg>
-            </button>
+            <LanguageSwitcher />
             {session === null && (
               <div className="hidden md:flex items-center ">
                 <button
                   onClick={() => setLoginOpen(true)}
                   className="w-19.25 h-11.75 ml-2.5 cursor-pointer"
                 >
-                  Login
+                  {t("auth.login")}
                 </button>
                 <button
                   onClick={() => setSignUpOpen(true)}
                   className="lg:w-42 w-27.5 bg-[#FA8B02] lg:h-11.75 h-9.5 rounded-[50px] text-[15px] lg:text-[17px] text-white font-medium ml-2.5"
                 >
-                  Sign Up
+                  {t("auth.signUp")}
                 </button>
               </div>
             )}
@@ -143,59 +131,70 @@ function Header() {
             )}
           </div>
           {menuOpen && (
-            <nav className="absolute top-full right-0 w-full bg-white/40 shadow-lg flex flex-col  items-center   md:hidden font-medium text-black text-[16px] backdrop-blur-md ">
-              <Link
-                to="/"
+            <>
+              <div
+                className="fixed inset-0 z-40 md:hidden"
                 onClick={() => setMenuOpen(false)}
-                className="border-b border-white/50 w-full text-center h-12.5 flex justify-center items-center"
-              >
-                Home
-              </Link>
-              <Link
-                to="/about-us"
-                onClick={() => setMenuOpen(false)}
-                className="border-b border-white/50 w-full text-center h-12.5 flex justify-center items-center"
-              >
-                About Us
-              </Link>
-              <Link
-                to="/tour-packages"
-                onClick={() => setMenuOpen(false)}
-                className="border-b border-white/50 w-full text-center h-12.5 flex justify-center items-center"
-              >
-                Tour Packages
-              </Link>
-              <Link
-                to="/contact-us"
-                onClick={() => setMenuOpen(false)}
-                className="border-b border-white/50 w-full text-center h-12.5 flex justify-center items-center"
-              >
-                Contact Us
-              </Link>
-              {session === null && (
-                <div className="flex gap-13 h-17.5 items-center">
-                  <button
-                    onClick={() => {
-                      setMenuOpen(false);
-                      setLoginOpen(true);
-                    }}
-                    className=" w-25 bg-white h-10 rounded-[50px] text-[16px] text-black font-medium"
-                  >
-                    Login
-                  </button>
+              />
 
-                  <button
-                    onClick={() => {
-                      setMenuOpen(false);
-                      setSignUpOpen(true);
-                    }}
-                    className="w-25 bg-[#FA8B02] h-10 rounded-[50px] text-[16px] text-white font-medium"
-                  >
-                    Sign Up
-                  </button>
-                </div>
-              )}
-            </nav>
+              <nav className="absolute top-full right-0 z-50 w-full bg-white/40 shadow-lg flex flex-col items-center md:hidden font-medium text-black text-[16px] backdrop-blur-md">
+                <LocalizedLink
+                  to="/"
+                  onClick={() => setMenuOpen(false)}
+                  className="border-b border-white/50 w-full text-center h-12.5 flex justify-center items-center"
+                >
+                  {t("nav.home")}
+                </LocalizedLink>
+
+                <LocalizedLink
+                  to="/about-us"
+                  onClick={() => setMenuOpen(false)}
+                  className="border-b border-white/50 w-full text-center h-12.5 flex justify-center items-center"
+                >
+                  {t("nav.aboutUs")}
+                </LocalizedLink>
+
+                <LocalizedLink
+                  to="/tour-packages"
+                  onClick={() => setMenuOpen(false)}
+                  className="border-b border-white/50 w-full text-center h-12.5 flex justify-center items-center"
+                >
+                  {t("nav.tourPackages")}
+                </LocalizedLink>
+
+                <LocalizedLink
+                  to="/contact-us"
+                  onClick={() => setMenuOpen(false)}
+                  className="border-b border-white/50 w-full text-center h-12.5 flex justify-center items-center"
+                >
+                  {t("nav.contactUs")}
+                </LocalizedLink>
+
+                {session === null && (
+                  <div className="flex gap-13 h-17.5 items-center">
+                    <button
+                      onClick={() => {
+                        setMenuOpen(false);
+                        setLoginOpen(true);
+                      }}
+                      className="w-25 bg-white h-10 rounded-[50px] text-[16px] text-black font-medium"
+                    >
+                      {t("auth.login")}
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setMenuOpen(false);
+                        setSignUpOpen(true);
+                      }}
+                      className="w-27 bg-[#FA8B02] h-10 rounded-[50px] text-[16px] text-white font-medium"
+                    >
+                      {t("auth.signUp")}
+                    </button>
+                  </div>
+                )}
+              </nav>
+            </>
           )}
         </div>
       </header>

@@ -1,13 +1,7 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import type { Tour } from "../types/tours";
 import ReadMore from "./common/ReadMore";
-
-function formatDays(days: string[]): string {
-  if (days.length === 0) return "To be decided";
-  if (days.length === 7) return "Every day";
-  if (days.length === 1) return days[0];
-  return days.map((d) => d.slice(0, 3)).join(", ");
-}
 
 interface TourCardProps {
   tour: Tour;
@@ -16,6 +10,25 @@ interface TourCardProps {
 }
 
 function TourCard({ tour, to, showReadMore = false }: TourCardProps) {
+  const { t } = useTranslation();
+  const [beforePrice, afterPrice] = t("tourCard.fromPrice").split("{price}");
+
+  const dayName = (day: string, short = false) =>
+    t(`days.${short ? "short." : ""}${day.trim().toLowerCase()}`, {
+      defaultValue: short ? day.slice(0, 3) : day,
+    });
+
+  const formatDays = (days: string[]): string => {
+    if (days.length === 0) return t("tourCard.toBeDecided");
+    if (days.length === 7) return t("tourCard.everyDay");
+    if (days.length === 1) {
+      return days[0].trim().toLowerCase() === "every day"
+        ? t("tourCard.everyDay")
+        : dayName(days[0]);
+    }
+    return days.map((d) => dayName(d, true)).join(", ");
+  };
+
   return (
     <div className={`w-67.5 ${to ? "" : "h-127.5"}`}>
       {tour.image_url ? (
@@ -42,10 +55,11 @@ function TourCard({ tour, to, showReadMore = false }: TourCardProps) {
       </h3>
 
       <p className="mt-2 flex h-7 items-baseline gap-2 text-[14px] text-[#3b3b3b]">
-        from
+        {beforePrice.trim()}
         <span className="text-[20px] font-bold text-[#f7900a]">
           {tour.price} {tour.currency}
         </span>
+        {afterPrice?.trim()}
       </p>
       <div className="mt-2 flex h-4 items-center justify-between gap-2 text-[11px] font-semibold uppercase text-[#f7900a]">
         <span className="flex min-w-0 items-center gap-1">
@@ -80,7 +94,7 @@ function TourCard({ tour, to, showReadMore = false }: TourCardProps) {
             <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
             <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.6 3.5 2.6 3.5 5.6" />
           </svg>
-          Up to {tour.max_people}
+          {t("tourCard.upTo", { count: tour.max_people })}
         </span>
       </div>
 

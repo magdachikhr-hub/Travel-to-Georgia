@@ -1,21 +1,23 @@
-import { Link } from "react-router-dom";
+import LocalizedLink from "./common/LocalizedLink";
+import { useTranslation } from "react-i18next";
 import useServices from "../hooks/useServices";
 
 const SERVICES = [
-  "Horse Riding in Borjomi",
-  "Sunset Paragliding in Gudauri",
-  "Rafting on the Aragvi River",
-  "Black Sea Boat Ride in Batumi",
+  { key: "horseRiding", name: "Horse Riding in Borjomi" },
+  { key: "paragliding", name: "Sunset Paragliding in Gudauri" },
+  { key: "rafting", name: "Rafting on the Aragvi River" },
+  { key: "boatRide", name: "Black Sea Boat Ride in Batumi" },
 ];
 
 const PAGES = [
-  { label: "Home", to: "/" },
-  { label: "About Us", to: "/about-us" },
-  { label: "Tour Packages", to: "/tour-packages" },
-  { label: "Contact Us", to: "/contact-us" },
+  { key: "home", to: "/" },
+  { key: "aboutUs", to: "/about-us" },
+  { key: "tourPackages", to: "/tour-packages" },
+  { key: "contactUs", to: "/contact-us" },
 ];
 
 function Footer() {
+  const { t } = useTranslation();
   const { services } = useServices();
 
   return (
@@ -24,7 +26,7 @@ function Footer() {
         <div className="flex justify-center pb-6 lg:justify-start">
           <img
             src="/logo_georgia2.png"
-            alt="Georgia tours logo"
+            alt={t("footer.logoAlt")}
             className="h-25 w-auto"
           />
         </div>
@@ -33,26 +35,27 @@ function Footer() {
         <div className="grid grid-cols-1 justify-items-center gap-10 py-8 text-center md:grid-cols-2 lg:flex lg:justify-center lg:gap-35.5 lg:text-left">
           <div>
             <h3 className="m-0 mb-5 text-[16px] font-bold tracking-[3px]">
-              Services
+              {t("footer.services")}
             </h3>
             <ul className="m-0 flex list-none flex-col items-center gap-4 p-0 lg:items-start">
-              {SERVICES.map((serviceName) => {
+              {SERVICES.map((item) => {
                 const service = services.find(
                   (s) =>
-                    s.name.trim().toLowerCase() === serviceName.toLowerCase(),
+                    s.name.trim().toLowerCase() === item.name.toLowerCase(),
                 );
+                const name = t(`footer.serviceNames.${item.key}`);
 
                 return (
-                  <li key={serviceName} className="text-[14px] font-medium">
+                  <li key={item.key} className="text-[14px] font-medium">
                     {service ? (
-                      <Link
+                      <LocalizedLink
                         to={`/services/${service.id}`}
                         className="text-white no-underline hover:text-[#f7900a]"
                       >
-                        {serviceName}
-                      </Link>
+                        {name}
+                      </LocalizedLink>
                     ) : (
-                      serviceName
+                      name
                     )}
                   </li>
                 );
@@ -62,24 +65,24 @@ function Footer() {
 
           <div>
             <h3 className="m-0 mb-5 text-[16px] font-bold tracking-[3px]">
-              Pages
+              {t("footer.pages")}
             </h3>
             <ul className="m-0 flex list-none flex-col items-center gap-4 p-0 lg:items-start">
               {PAGES.map((page) => (
-                <li key={page.to}>
-                  <Link
+                <li key={page.key}>
+                  <LocalizedLink
                     to={page.to}
                     className="text-[14px] font-medium text-white no-underline hover:text-[#f7900a]"
                   >
-                    {page.label}
-                  </Link>
+                    {t(`nav.${page.key}`)}
+                  </LocalizedLink>
                 </li>
               ))}
             </ul>
           </div>
           <div>
             <h3 className="m-0 mb-5 text-[16px] font-bold tracking-[3px]">
-              Contacts
+              {t("footer.contacts")}
             </h3>
             <ul className="m-0 flex list-none flex-col items-start gap-4 p-0 text-[14px] font-medium lg:items-start">
               <li className="flex items-center justify-center gap-3 lg:justify-start">
@@ -92,7 +95,7 @@ function Footer() {
                 >
                   <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
                 </svg>
-                Rustaveli Avenue 25, Tbilisi, Georgia
+                {t("footer.address")}
               </li>
               <li className="flex items-center justify-center gap-3 lg:justify-start">
                 <svg
@@ -122,7 +125,7 @@ function Footer() {
           </div>
           <div>
             <h3 className="m-0 mb-5 text-[16px] font-bold lg:text-center tracking-[3px]">
-              Social Media
+              {t("footer.socialMedia")}
             </h3>
             <div className="flex justify-center gap-4 lg:justify-start">
               <a
@@ -189,7 +192,7 @@ function Footer() {
         </div>
         <div className="border-t border-white/10" />
         <p className="m-0 py-6 text-center text-[12px]">
-          Copyright © {new Date().getFullYear()}. All rights reserved.
+          {t("footer.copyright", { year: new Date().getFullYear() })}
         </p>
       </div>
     </footer>

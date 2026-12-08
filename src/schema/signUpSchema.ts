@@ -4,21 +4,21 @@ export const signUpSchema = yup.object({
   fullName: yup
     .string()
     .trim()
-    .required("Name and surname are required")
-    .matches(/^\S+(\s+\S+)+$/, "Enter both your name and surname"),
+    .required("validation.fullNameRequired")
+    .matches(/^\S+(\s+\S+)+$/, "validation.fullNameBoth"),
   email: yup
     .string()
     .trim()
-    .required("Email is required")
-    .email("Enter a valid email address"),
+    .required("validation.emailRequired")
+    .email("validation.emailInvalid"),
   password: yup
     .string()
-    .required("Password is required")
-    .min(6, "Password must be at least 6 characters"),
+    .required("validation.passwordRequired")
+    .min(6, "validation.passwordMin"),
   terms: yup
     .boolean()
     .required()
-    .test("terms", "You must agree to continue", (value) => value === true),
+    .test("terms", "validation.termsRequired", (value) => value === true),
 });
 
 export type SignUpFormData = yup.InferType<typeof signUpSchema>;

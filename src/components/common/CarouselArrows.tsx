@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 interface CarouselArrowsProps {
   onPrev: () => void;
   onNext: () => void;
@@ -11,13 +13,15 @@ function CarouselArrows({
   canGoBack,
   canGoForward,
 }: CarouselArrowsProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="flex gap-3">
       <button
         type="button"
         onClick={onPrev}
         disabled={!canGoBack}
-        aria-label="Previous"
+        aria-label={t("common.previous")}
         className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border-0 bg-[#f7900a] text-white disabled:cursor-not-allowed disabled:bg-[#e6e6e6] disabled:text-[#8a8a8a]"
       >
         <svg
@@ -38,7 +42,7 @@ function CarouselArrows({
         type="button"
         onClick={onNext}
         disabled={!canGoForward}
-        aria-label="Next"
+        aria-label={t("common.next")}
         className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border-0 bg-[#f7900a] text-white disabled:cursor-not-allowed disabled:bg-[#e6e6e6] disabled:text-[#8a8a8a]"
       >
         <svg

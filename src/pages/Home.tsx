@@ -5,9 +5,11 @@ import Services from "../components/Services";
 import FAQ from "../components/FAQ";
 import Reviews from "../components/Reviews";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 function Home() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <main className="relative">
@@ -17,7 +19,7 @@ function Home() {
       ></section>
       <div className="absolute  text-white/60 flex justify-center lg:text-[24px] lg:top-79 md:top-50 top-40 mx-auto w-full font-bold tracking-[1px] ">
         <h1 style={{ fontFamily: '"Playwrite AU SA", cursive' }}>
-          Enjoy our services for your trip anytime
+          {t("home.title")}
         </h1>
       </div>
       <div className="absolute inset-x-0 top-62.5 md:top-70 lg:top-105 mx-auto w-full max-w-325 px-4">

@@ -4,18 +4,18 @@ export const contactSchema = yup.object({
   name: yup
     .string()
     .trim()
-    .required("Please enter your name")
-    .min(2, "Name must be at least 2 characters"),
+    .required("contact.errors.nameRequired")
+    .min(2, "contact.errors.nameMin"),
   email: yup
     .string()
     .trim()
-    .required("Please enter your email")
-    .email("Please enter a valid email address"),
+    .required("contact.errors.emailRequired")
+    .email("contact.errors.emailInvalid"),
   message: yup
     .string()
     .trim()
-    .required("Please write a message")
-    .min(10, "Message must be at least 10 characters"),
+    .required("contact.errors.messageRequired")
+    .min(10, "contact.errors.messageMin"),
 });
 
 export type ContactFormValues = yup.InferType<typeof contactSchema>;

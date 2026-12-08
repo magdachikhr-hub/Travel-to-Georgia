@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useLang } from "../../i18n";
 import type { DetailsItem } from "../../types/details";
 import { toISODate } from "../../utils/dates";
 import { supabase } from "../lib/supabaseClient";
@@ -27,15 +29,15 @@ function getAvailableDates(allowedWeekdays: number[]): Date[] {
   return dates;
 }
 
-function formatDate(date: Date): string {
-  return date
-    .toLocaleDateString("en-GB", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    })
-    .toUpperCase();
+function formatDate(date: Date, lang: string): string {
+  const text = date.toLocaleDateString(lang === "ka" ? "ka-GE" : "en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+  return lang === "ka" ? text : text.toUpperCase();
 }
 
 function BookingModal({
@@ -48,6 +50,8 @@ function BookingModal({
   onPurchase,
   initialTickets,
 }: BookingModalProps) {
+  const { t } = useTranslation();
+  const lang = useLang();
   const [selectedDate, setSelectedDate] = useState(
     initialDate ? toISODate(initialDate) : "",
   );
@@ -110,14 +114,14 @@ function BookingModal({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Book tickets"
+          aria-label={t("booking.dialogLabel")}
           className="relative w-full max-w-215 rounded-2xl bg-white px-5 pb-6 pt-12 shadow-xl md:p-12"
           onClick={(e) => e.stopPropagation()}
         >
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t("common.close")}
             className="absolute right-5 top-3 cursor-pointer text-[26px] leading-none text-[#999999] hover:text-black"
           >
             &times;
@@ -126,7 +130,7 @@ function BookingModal({
           <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
             <div className="flex w-full flex-col gap-5 md:max-w-100">
               <label className="block text-[15px] text-[#333333]">
-                When will you visit?
+                {t("booking.whenVisit")}
                 <div className="relative mt-3">
                   <svg
                     viewBox="0 0 24 24"
@@ -145,10 +149,10 @@ function BookingModal({
                     disabled={dates.length === 0}
                     className="h-11 w-full cursor-pointer appearance-none rounded-md border border-[#e6e6e6] bg-white pl-9 pr-10 text-[13px] text-[#333333] focus:outline-2 focus:outline-[#FA8B02]"
                   >
-                    <option value="">Select a date</option>
+                    <option value="">{t("booking.selectDate")}</option>
                     {dates.map((d) => (
                       <option key={toISODate(d)} value={toISODate(d)}>
-                        {formatDate(d)}
+                        {formatDate(d, lang)}
                       </option>
                     ))}
                   </select>
@@ -170,7 +174,7 @@ function BookingModal({
               </label>
 
               <label className="block text-[15px] text-[#333333]">
-                Which time?
+                {t("booking.whichTime")}
                 <div className="relative mt-3">
                   <svg
                     viewBox="0 0 24 24"
@@ -189,10 +193,10 @@ function BookingModal({
                     disabled={!item.times || item.times.length === 0}
                     className="h-11 w-full cursor-pointer appearance-none rounded-md border border-[#e6e6e6] bg-white pl-9 pr-10 text-[13px] text-[#333333] focus:outline-2 focus:outline-[#FA8B02]"
                   >
-                    <option value="">Select the time</option>
-                    {item.times?.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
+                    <option value="">{t("booking.selectTime")}</option>
+                    {item.times?.map((slot) => (
+                      <option key={slot} value={slot}>
+                        {slot}
                       </option>
                     ))}
                   </select>
@@ -214,7 +218,7 @@ function BookingModal({
               </label>
 
               <label className="block text-[15px] text-[#333333]">
-                How many tickets?
+                {t("booking.howMany")}
                 <div className="relative mt-3">
                   <svg
                     viewBox="0 0 24 24"
@@ -238,8 +242,11 @@ function BookingModal({
                     {Array.from({ length: maxTickets }, (_, i) => i + 1).map(
                       (n) => (
                         <option key={n} value={n}>
-                          {n} {n === 1 ? "person" : "people"} -{" "}
-                          {(item.price ?? 0) * n} {currency}
+                          {t("booking.ticketOption", {
+                            count: n,
+                            price: (item.price ?? 0) * n,
+                            currency,
+                          })}
                         </option>
                       ),
                     )}
@@ -264,7 +271,7 @@ function BookingModal({
 
             <div className="w-full rounded-2xl border border-[#e6e6e6] p-4 md:max-w-87">
               <h2 className="text-[15px] font-bold text-[#333333]">
-                Your Tickets Overview
+                {t("booking.overview")}
               </h2>
 
               <div className="mt-6 flex gap-3 border-b border-[#eeeeee] pb-3">
@@ -292,7 +299,7 @@ function BookingModal({
                     >
                       <path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4" />
                     </svg>
-                    {date ? formatDate(date) : "No date selected"}
+                    {date ? formatDate(date, lang) : t("booking.noDate")}
                   </p>
                   <p className="mt-1 flex items-center gap-1.5 text-[11px] text-[#333333]">
                     <svg
@@ -305,7 +312,7 @@ function BookingModal({
                     >
                       <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" />
                     </svg>
-                    {time || "No time selected"}
+                    {time || t("booking.noTime")}
                   </p>
                 </div>
               </div>
@@ -316,8 +323,11 @@ function BookingModal({
                     {tickets}
                   </span>
                   <span>
-                    {tickets === 1 ? "Person" : "People"} (
-                    {(item.price ?? 0).toFixed(2)} {currency})
+                    {t("booking.personLine", {
+                      count: tickets,
+                      price: (item.price ?? 0).toFixed(2),
+                      currency,
+                    })}
                   </span>
                 </div>
                 <span className="text-[#333333]">
@@ -326,7 +336,7 @@ function BookingModal({
               </div>
 
               <div className="flex justify-between py-4 text-[14px] font-bold">
-                <span className="text-[#333333]">Total Price</span>
+                <span className="text-[#333333]">{t("booking.total")}</span>
                 <span className="text-[#FA8B02]">
                   {total.toFixed(2)} {currency}
                 </span>
@@ -342,7 +352,7 @@ function BookingModal({
                 disabled={!canPurchase || saving}
                 className="h-9 w-full cursor-pointer rounded-[50px] bg-[#FA8B02] text-[13px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {saving ? "Saving..." : "Purchase"}
+                {saving ? t("booking.saving") : t("booking.purchase")}
               </button>
             </div>
           </div>

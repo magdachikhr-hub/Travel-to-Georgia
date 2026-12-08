@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { contactSchema, type ContactFormValues } from "../schema/contactSchema";
+import { useTranslation } from "react-i18next";
 
 function ContactUs() {
   const {
@@ -14,22 +15,21 @@ function ContactUs() {
     console.log(values);
     reset();
   }
-
+  const { t } = useTranslation();
   return (
     <>
       <section className="bg-linear-to-br from-[#fde0c5] via-[#fdc9a0] to-[#fcae7c] px-4 py-15 sm:px-6 sm:py-12 lg:px-7.5 lg:py-20 mt-27.5">
         <div className="mx-auto flex max-w-xl flex-col  lg:max-w-295 lg:flex-row lg:justify-around lg:gap-8 xl:gap-15 items-center">
           <div className="flex flex-col justify-center itmes-center gap-3">
-            <h1 className=" text-[28px] font-extrabold text-[#333333] sm:text-[32px] lg:text-[36px] text-center">
-              Get In Touch!
+            <h1 className=" text-[28px] font-extrabold text-[#333333] sm:text-[32px] lg:text-[36px] ">
+              {t("contact.title")}
             </h1>
             <p className=" max-w-75 text-[14px] font-medium leading-5 text-[#333333c4] text-center lg:text-[16px]">
-              Fill up the form and our Team will get back to you within 24
-              hours.
+              {t("contact.subtitle")}
             </p>
 
             <ul className="  flex list-none flex-col gap-2 p-0 sm:mt-8 sm:gap-4 items-start mt-8">
-              <li className="flex items-center gap-3 rounded-lg border border-transparent lg:py-3 text-[14px] font-semibold text-[#333333] hover:border-[#f7900a] hover:bg-[#f7900a]/20">
+              <li className="flex items-center gap-3 rounded-lg border border-transparent lg:py-3 text-[14px] font-semibold text-[#333333]">
                 <svg
                   width="18"
                   height="18"
@@ -39,9 +39,9 @@ function ContactUs() {
                 >
                   <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
                 </svg>
-                <span>Rustaveli Avenue 25, Tbilisi, Georgia</span>
+                <span>{t("contact.address")}</span>
               </li>
-              <li className="flex items-center gap-3 rounded-lg border border-transparent  lg:py-3  text-[14px] font-semibold text-[#333333] hover:border-[#f7900a] hover:bg-[#f7900a]/20">
+              <li className="flex items-center gap-3 rounded-lg border border-transparent  lg:py-3  text-[14px] font-semibold text-[#333333]">
                 <svg
                   width="18"
                   height="18"
@@ -53,7 +53,7 @@ function ContactUs() {
                 </svg>
                 <span>info@georgiatours.com</span>
               </li>
-              <li className="flex items-center gap-3 rounded-lg border border-transparent  lg:py-3  text-[14px] font-semibold text-[#333333] hover:border-[#f7900a] hover:bg-[#f7900a]/20">
+              <li className="flex items-center gap-3 rounded-lg border border-transparent  lg:py-3  text-[14px] font-semibold text-[#333333]">
                 <svg
                   width="18"
                   height="18"
@@ -77,19 +77,19 @@ function ContactUs() {
                 htmlFor="name"
                 className="mb-2 block text-[14px] font-semibold text-[#333333] lg:text-[16px] tracking-[0.6px]"
               >
-                Name and Surname
+                {t("contact.nameLabel")}
               </label>
               <input
                 type="text"
                 id="name"
-                placeholder="Enter your name and surname"
+                placeholder={t("contact.namePlaceholder")}
                 className="h-11.5 w-full rounded-lg border-0 bg-white px-4 text-[16px] text-[#333333] placeholder:text-[14px] placeholder:text-[#9a9a9a] sm:text-[14px] focus:outline-2 focus:outline-[#FA8B02]"
                 {...register("name")}
               />
               <div className="h-5">
                 {errors.name && (
                   <p className="m-0 text-[12px] text-red-600 lg:text-[14px]">
-                    {errors.name.message}
+                    {t(errors.name.message!)}
                   </p>
                 )}
               </div>
@@ -99,19 +99,19 @@ function ContactUs() {
                 htmlFor="email"
                 className="mb-2 block text-[14px] font-semibold text-[#333333] lg:text-[16px] tracking-[0.6px]"
               >
-                Email Address
+                {t("contact.emailLabel")}
               </label>
               <input
                 type="email"
                 id="email"
-                placeholder="Enter your email address"
+                placeholder={t("contact.emailPlaceholder")}
                 className="h-11.5 w-full rounded-lg border-0 bg-white px-4 text-[16px] text-[#333333] placeholder:text-[14px] placeholder:text-[#9a9a9a] sm:text-[14px] focus:outline-2 focus:outline-[#FA8B02]"
                 {...register("email")}
               />
               <div className="h-5">
                 {errors.email && (
                   <p className="m-0 text-[12px] text-red-600 lg:text-[14px]">
-                    {errors.email.message}
+                    {t(errors.email.message!)}
                   </p>
                 )}
               </div>
@@ -121,18 +121,18 @@ function ContactUs() {
                 htmlFor="message"
                 className="mb-2 block text-[14px] font-semibold text-[#333333] lg:text-[16px] tracking-[0.6px]"
               >
-                Message
+                {t("contact.messageLabel")}
               </label>
               <textarea
                 id="message"
-                placeholder="Enter your message"
+                placeholder={t("contact.messagePlaceholder")}
                 className="block h-35 w-full resize-none rounded-lg border-0 bg-white px-4 py-3 text-[16px] text-[#333333] placeholder:text-[14px] placeholder:text-[#9a9a9a] sm:text-[14px] focus:outline-2 focus:outline-[#FA8B02]"
                 {...register("message")}
               />
               <div className="h-5">
                 {errors.message && (
                   <p className="m-0 text-[12px] text-red-600 lg:text-[14px]">
-                    {errors.message.message}
+                    {t(errors.message.message!)}
                   </p>
                 )}
               </div>
@@ -142,14 +142,14 @@ function ContactUs() {
                 type="submit"
                 className="h-11.75 w-full cursor-pointer rounded-[50px] border-0 bg-[#FA8B02] text-[18px] font-medium text-white hover:brightness-110 sm:w-53"
               >
-                Send Message
+                {t("contact.send")}
               </button>
             </div>
           </form>
         </div>
       </section>
       <iframe
-        title="Our location: Rustaveli Avenue 25, Tbilisi"
+        title={t("contact.mapTitle")}
         src="https://www.google.com/maps?q=Rustaveli+Avenue+25,+Tbilisi,+Georgia&output=embed"
         loading="lazy"
         className="block h-100 w-full border-0 lg:h-132.5"

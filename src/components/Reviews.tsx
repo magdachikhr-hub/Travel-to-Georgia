@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import CarouselArrows from "./common/CarouselArrows";
 
 const reviews = [
@@ -6,29 +7,26 @@ const reviews = [
     id: 1,
     name: "Anamaria Gomez",
     image: "/customer1.jpg",
-    text: "The Kakheti wine tour was the best day of our trip. Our guide knew every family cellar and the food was incredible. We already want to come back for the next harvest season.",
   },
   {
     id: 2,
     name: "David Chen",
     image: "/customer2.jpg",
-    text: "Everything was perfectly organized. The driver was on time, the car was comfortable, and the views in Kazbegi were unforgettable. Highly recommended for families.",
   },
   {
     id: 3,
     name: "Sarah Miller",
     image: "/customer3.jpg",
-    text: "I booked a last-minute rafting trip and they arranged everything within an hour. Friendly team, great price, and I felt safe the whole time. Thank you!",
   },
   {
     id: 4,
     name: "Lily Smith",
     image: "/customer4.jpg",
-    text: "A wonderful walking tour of the old town. Our guide told stories that you will never find in a guidebook. We learned so much and laughed even more.",
   },
 ];
 
 function Reviews() {
+  const { t } = useTranslation();
   const rowRef = useRef<HTMLDivElement>(null);
   const [canGoBack, setCanGoBack] = useState(false);
   const [canGoForward, setCanGoForward] = useState(true);
@@ -55,7 +53,7 @@ function Reviews() {
     <section className="mx-auto md:my-37 my-25 max-w-295 px-7.5">
       <div className="mb-12 flex items-center justify-between">
         <h2 className="text-[22px] font-bold text-[#333333] md:text-[28px]">
-          Happy Customers Says
+          {t("reviews.title")}
         </h2>
 
         <CarouselArrows
@@ -95,7 +93,7 @@ function Reviews() {
             </svg>
 
             <p className="m-0 mt-4  h-20 text-[13px] leading-4 text-[#333333] lg:mt-6 lg:h-31.25 lg:text-[16px] lg:leading-6.25">
-              {review.text}
+              {t(`reviews.items.${review.id}`)}
             </p>
             <svg
               width="24"

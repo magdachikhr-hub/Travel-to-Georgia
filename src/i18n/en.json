@@ -1,0 +1,332 @@
+{
+  "nav": {
+    "home": "Home",
+    "aboutUs": "About Us",
+    "tourPackages": "Tour Packages",
+    "contactUs": "Contact Us"
+  },
+  "auth": {
+    "login": "Login",
+    "signUp": "Sign Up"
+  },
+  "language": {
+    "short": "Eng",
+    "en": "English",
+    "ka": "ქართული"
+  },
+  "userMenu": {
+    "account": "Account menu",
+    "myTickets": "My Tickets",
+    "profile": "Profile",
+    "logout": "Logout"
+  },
+  "footer": {
+    "logoAlt": "Georgia tours logo",
+    "services": "Services",
+    "pages": "Pages",
+    "contacts": "Contacts",
+    "socialMedia": "Social Media",
+    "address": "Rustaveli Avenue 25, Tbilisi, Georgia",
+    "copyright": "Copyright © {{year}}. All rights reserved.",
+    "serviceNames": {
+      "horseRiding": "Horse Riding in Borjomi",
+      "paragliding": "Sunset Paragliding in Gudauri",
+      "rafting": "Rafting on the Aragvi River",
+      "boatRide": "Black Sea Boat Ride in Batumi"
+    }
+  },
+  "reviews": {
+    "title": "Happy Customers Say",
+    "items": {
+      "1": "The Kakheti wine tour was the best day of our trip. Our guide knew every family cellar and the food was incredible. We already want to come back for the next harvest season.",
+      "2": "Everything was perfectly organized. The driver was on time, the car was comfortable, and the views in Kazbegi were unforgettable. Highly recommended for families.",
+      "3": "I booked a last-minute rafting trip and they arranged everything within an hour. Friendly team, great price, and I felt safe the whole time. Thank you!",
+      "4": "A wonderful walking tour of the old town. Our guide told stories that you will never find in a guidebook. We learned so much and laughed even more."
+    }
+  },
+  "common": {
+    "or": "or",
+    "close": "Close",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "previous": "Previous",
+    "next": "Next",
+    "readMore": "Read More"
+  },
+  "validation": {
+    "emailRequired": "Email is required",
+    "emailInvalid": "Enter a valid email address",
+    "passwordRequired": "Password is required",
+    "fullNameRequired": "Name and surname are required",
+    "fullNameBoth": "Enter both your name and surname",
+    "passwordMin": "Password must be at least 6 characters",
+    "termsRequired": "You must agree to continue",
+    "contactNameRequired": "Please enter your name",
+    "contactNameMin": "Name must be at least 2 characters",
+    "contactEmailRequired": "Please enter your email",
+    "contactEmailInvalid": "Please enter a valid email address",
+    "contactMessageRequired": "Please write a message",
+    "contactMessageMin": "Message must be at least 10 characters"
+  },
+  "login": {
+    "title": "Login",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "Enter your email address",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "forgot": "Forgot your password?",
+    "submit": "Sign In",
+    "submitting": "Signing in...",
+    "google": "Sign In with Google",
+    "noAccount": "Don't have an account?",
+    "signUpLink": "Sign Up"
+  },
+  "signUp": {
+    "title": "Create Account",
+    "nameLabel": "Name and Surname",
+    "namePlaceholder": "Enter your name and surname",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "Enter your email address",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "terms": "I agree with <terms>Terms</terms> and <privacy>Privacy</privacy>",
+    "submit": "Sign Up",
+    "submitting": "Signing up...",
+    "google": "Sign Up with Google",
+    "haveAccount": "Already have an account?",
+    "loginLink": "Log In",
+    "checkEmail": "Check your email to confirm your account."
+  },
+  "booking": {
+    "dialogLabel": "Book tickets",
+    "whenVisit": "When will you visit?",
+    "selectDate": "Select a date",
+    "whichTime": "Which time?",
+    "selectTime": "Select the time",
+    "howMany": "How many tickets?",
+    "ticketOption_one": "{{count}} person - {{price}} {{currency}}",
+    "ticketOption_other": "{{count}} people - {{price}} {{currency}}",
+    "overview": "Your Tickets Overview",
+    "noDate": "No date selected",
+    "noTime": "No time selected",
+    "personLine_one": "Person ({{price}} {{currency}})",
+    "personLine_other": "People ({{price}} {{currency}})",
+    "total": "Total Price",
+    "saving": "Saving...",
+    "purchase": "Purchase"
+  },
+  "success": {
+    "title": "Purchased successfully!"
+  },
+  "calendar": {
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "weekdays": ["S", "M", "T", "W", "T", "F", "S"]
+  },
+
+  "gallery": { "title": "Gallery" },
+  "info": {
+    "imageAlt": "Traveler looking at her phone with a map in her hand",
+    "welcome": "Welcome to our site!",
+    "title": "We are the best company for your visit",
+    "text": "From the charming streets of Tbilisi and the breathtaking mountains of Kazbegi to the beautiful vineyards of Kakheti and the Black Sea coast, we offer experiences that let you discover the very best of our country. Our carefully designed packages help you make the most of your trip at the best possible value. Travel with us and discover Georgia like a local, we'll be here for you every step of the way!",
+    "stats": {
+      "experience": { "line1": "Years", "line2": "Experience" },
+      "customers": { "line1": "Happy", "line2": "Customer" },
+      "services": { "line1": "Choice", "line2": "of Services" },
+      "guides": { "line1": "Professional", "line2": "Guides" }
+    },
+    "offersTitle": "Get Special Offers for Organizations",
+    "offersText": "Have questions or ready to explore Georgia? We're happy to help you plan your perfect trip, find the right experience, and make your journey unforgettable. Contact us today!",
+    "contactButton": "Contact Us"
+  },
+  "search": {
+    "tour": "Tour",
+    "selectTour": "Select Tour",
+    "people": "Number of people",
+    "chooseNumber": "Choose number",
+    "date": "Date",
+    "chooseDate": "Choose Date",
+    "chooseTourFirst": "Choose a tour first",
+    "runsOn": "Runs on:",
+    "loading": "Loading tours…",
+    "loadError": "Could not load tours",
+    "submit": "Search tours"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "items": {
+      "1": {
+        "question": "How do I book a tour?",
+        "answer": "Pick a tour, the number of people and a date in the search bar, then contact us to confirm your booking. We will reply as soon as possible."
+      },
+      "2": {
+        "question": "Can I cancel or change my booking?",
+        "answer": "Yes. You can change the date or cancel up to 48 hours before the tour starts. Contact us and we will help you."
+      },
+      "3": {
+        "question": "What should I bring with me?",
+        "answer": "Comfortable shoes, water, sun protection and a light jacket. For mountain tours, bring warm clothes, because the weather changes quickly."
+      },
+      "4": {
+        "question": "Are the tours private or shared?",
+        "answer": "Both are possible. Most tours run as small groups, and you can ask us for a private tour for your family or friends."
+      },
+      "5": {
+        "question": "What happens if the weather is bad?",
+        "answer": "If the weather makes the tour unsafe, we will offer you another date or a full refund."
+      },
+      "6": {
+        "question": "Is transport included?",
+        "answer": "It depends on the tour. The tour page shows what is included, and we can arrange a driver or a transfer for you if you need one."
+      }
+    }
+  },
+  "tourCard": {
+    "fromPrice": "from {price}",
+    "upTo": "Up to {{count}}",
+    "everyDay": "Every day",
+    "toBeDecided": "To be decided"
+  },
+  "days": {
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday",
+    "every day": "Every day",
+    "short": {
+      "monday": "Mon",
+      "tuesday": "Tue",
+      "wednesday": "Wed",
+      "thursday": "Thu",
+      "friday": "Fri",
+      "saturday": "Sat",
+      "sunday": "Sun",
+      "every day": "Every day"
+    }
+  },
+  "popular": {
+    "title": "Explore Our Popular Destinations",
+    "loadError": "Could not load tours"
+  },
+  "about": {
+    "heroTitle": "Discover the Heart of Georgia",
+    "heroText": "From the ancient streets of Tbilisi to the snow-capped peaks of Svaneti and the vineyards of Kakheti, our team cares about making your journey relaxed, safe and unforgettable. Sit back, we take care of everything.",
+    "heroButton": "View our Tour Packages",
+    "imageAlt": "View over the old town of Tbilisi",
+    "title": "We Are The Center Of Georgia To Offer You The Best",
+    "text": "We are right in the heart of Georgia to offer you the real local life! With years of experience in practically every tourism sector, with us you can find complete packages at the lowest price, to travel and learn and have fun without worries and without stress. What are you waiting for? Book a bright morning, a trip to the mountains or a personal tour for you!",
+    "features": {
+      "packages": "Complete Packages For All Your Wishes",
+      "experience": "Over 20 Years Of Experience",
+      "guides": "Expert Guides For You",
+      "price": "Guaranteed fun at the best price!"
+    }
+  },
+  "contact": {
+    "title": "Get In Touch!",
+    "subtitle": "Fill up the form and our Team will get back to you within 24 hours.",
+    "address": "Rustaveli Avenue 25, Tbilisi, Georgia",
+    "nameLabel": "Name and Surname",
+    "namePlaceholder": "Enter your name and surname",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "Enter your email address",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Enter your message",
+    "send": "Send Message",
+    "mapTitle": "Our location: Rustaveli Avenue 25, Tbilisi",
+    "errors": {
+      "nameRequired": "Please enter your name",
+      "nameMin": "Name must be at least 2 characters",
+      "emailRequired": "Please enter your email",
+      "emailInvalid": "Please enter a valid email address",
+      "messageRequired": "Please write a message",
+      "messageMin": "Message must be at least 10 characters"
+    }
+  },
+  "home": {
+    "title": "Enjoy our services for your trip anytime"
+  },
+  "myTickets": {
+    "title": "My Tickets",
+    "error": "Could not load your tickets.",
+    "tourName": "Tour Name",
+    "paymentMethod": "Payment Method",
+    "payment": "Payment:",
+    "price": "Price:",
+    "creditCard": "Credit Card",
+    "status": "Status",
+    "ended": "Ended",
+    "upcoming": "Upcoming"
+  },
+  "details": {
+    "back": "Back",
+    "backToPackages": "← Back to tour packages",
+    "loadError": "Could not load this page.",
+    "notFound": "We could not find this page.",
+    "selectDate": "Select a date",
+    "datesTbd": "Dates for this one are still to be decided.",
+    "time": "Time",
+    "selectTime": "Select the time",
+    "buyNow": "Buy Now",
+    "detailsTitle": "Details",
+    "groupSize": "Number of group",
+    "upTo": "Up to {{count}}",
+    "duration": "Duration",
+    "departure": "Departing and arriving areas",
+    "guide": "Guide service",
+    "language": "Language",
+    "entryFees": "Entry fees",
+    "transportation": "Transportation",
+    "hour": "hour",
+    "hours": "hours",
+    "minutes": "minutes"
+  },
+  "profile": {
+    "title": "Profile",
+    "imageAlt": "Your profile",
+    "upload": "Upload profile image",
+    "uploading": "Uploading...",
+    "remove": "Remove profile image",
+    "removing": "Removing...",
+    "name": "Name",
+    "email": "Email",
+    "save": "Save changes",
+    "saving": "Saving...",
+    "logout": "Logout",
+    "noChanges": "There are no changes to save.",
+    "saved": "Your changes were saved.",
+    "savedEmailPending": "Saved. We sent a confirmation link to your new email, and it will change once you confirm it.",
+    "imageType": "Please choose a JPG, PNG or WebP image.",
+    "imageSize": "The image must be smaller than 2 MB.",
+    "errors": {
+      "nameRequired": "Name and surname are required",
+      "nameFormat": "Enter both your name and surname",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email address"
+    }
+  },
+  "tourPackages": {
+    "title": "Tour Packages",
+    "services": "Services",
+    "toursError": "Could not load tours.",
+    "servicesError": "Could not load services."
+  }
+}

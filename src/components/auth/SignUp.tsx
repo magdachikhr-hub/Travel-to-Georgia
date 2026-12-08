@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { Trans, useTranslation } from "react-i18next";
 import { signUpSchema, type SignUpFormData } from "../../schema/signUpSchema";
 import { supabase } from "../lib/supabaseClient";
 
@@ -10,6 +11,7 @@ interface SignUpProps {
 }
 
 function SignUp({ onClose, onLoginClick }: SignUpProps) {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
 
   const [serverError, setServerError] = useState("");
@@ -55,7 +57,7 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
     if (data.session) {
       onClose();
     } else {
-      setMessage("Check your email to confirm your account.");
+      setMessage(t("signUp.checkEmail"));
     }
   };
 
@@ -77,12 +79,12 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
               id="signup-title"
               className="text-[25px] font-bold text-[#333333]"
             >
-              Create Account
+              {t("signUp.title")}
             </h2>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close"
+              aria-label={t("common.close")}
               className="text-[24px] leading-none text-[#999999] hover:text-black cursor-pointer"
             >
               &times;
@@ -95,19 +97,19 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
                 htmlFor="fullName"
                 className="block mb-1.5 text-[14px] text-[#555555]"
               >
-                Name and Surname
+                {t("signUp.nameLabel")}
               </label>
               <input
                 id="fullName"
                 type="text"
                 autoComplete="name"
-                placeholder="Enter your name and surname"
+                placeholder={t("signUp.namePlaceholder")}
                 className="w-full h-9.5 border border-[#E5E5E5] rounded-lg px-4 text-[13px] text-black outline-none placeholder:text-[#9A9A9A] focus:border-[#FA8B02]"
                 {...register("fullName")}
               />
               {errors.fullName && (
                 <p className="mt-1 text-[12px] text-red-500">
-                  {errors.fullName.message}
+                  {t(errors.fullName.message ?? "")}
                 </p>
               )}
             </div>
@@ -117,19 +119,19 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
                 htmlFor="email"
                 className="block mb-1.5 text-[14px] text-[#555555]"
               >
-                Email Address
+                {t("signUp.emailLabel")}
               </label>
               <input
                 id="email"
                 type="email"
                 autoComplete="email"
-                placeholder="Enter your email address"
+                placeholder={t("signUp.emailPlaceholder")}
                 className="w-full h-9.5 border border-[#E5E5E5] rounded-lg px-4 text-[13px] text-black outline-none placeholder:text-[#9A9A9A] focus:border-[#FA8B02]"
                 {...register("email")}
               />
               {errors.email && (
                 <p className="mt-1 text-[12px] text-red-500">
-                  {errors.email.message}
+                  {t(errors.email.message ?? "")}
                 </p>
               )}
             </div>
@@ -139,21 +141,25 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
                 htmlFor="password"
                 className="block mb-1.5 text-[14px] text-[#555555]"
               >
-                Password
+                {t("signUp.passwordLabel")}
               </label>
               <div className="relative">
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
                   autoComplete="new-password"
-                  placeholder="Enter your password"
+                  placeholder={t("signUp.passwordPlaceholder")}
                   className="w-full h-9.5 border border-[#E5E5E5] rounded-lg px-4 text-[13px] text-black outline-none placeholder:text-[#9A9A9A] focus:border-[#FA8B02] pr-11"
                   {...register("password")}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={
+                    showPassword
+                      ? t("common.hidePassword")
+                      : t("common.showPassword")
+                  }
                   className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#666666] cursor-pointer"
                 >
                   <svg
@@ -172,7 +178,7 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
               </div>
               {errors.password && (
                 <p className="mt-1 text-[12px] text-red-500">
-                  {errors.password.message}
+                  {t(errors.password.message ?? "")}
                 </p>
               )}
             </div>
@@ -185,13 +191,18 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
                   {...register("terms")}
                 />
                 <span>
-                  I agree with <span className="text-[#FA8B02]">Terms</span> and
-                  <span className="text-[#FA8B02]">Privacy</span>
+                  <Trans
+                    i18nKey="signUp.terms"
+                    components={{
+                      terms: <span className="text-[#FA8B02]" />,
+                      privacy: <span className="text-[#FA8B02]" />,
+                    }}
+                  />
                 </span>
               </label>
               {errors.terms && (
                 <p className="mt-1 text-[12px] text-red-500">
-                  {errors.terms.message}
+                  {t(errors.terms.message ?? "")}
                 </p>
               )}
             </div>
@@ -208,11 +219,13 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
               disabled={isSubmitting}
               className="w-full h-9.5 rounded-[50px] bg-[#FA8B02] text-white text-[15px] font-semibold cursor-pointer disabled:opacity-60"
             >
-              {isSubmitting ? "Signing up..." : "Sign Up"}
+              {isSubmitting ? t("signUp.submitting") : t("signUp.submit")}
             </button>
           </form>
 
-          <p className="my-1.5 text-center text-[12px] text-[#999999]">or</p>
+          <p className="my-1.5 text-center text-[12px] text-[#999999]">
+            {t("common.or")}
+          </p>
 
           <button
             type="button"
@@ -223,17 +236,17 @@ function SignUp({ onClose, onLoginClick }: SignUpProps) {
               alt=""
               className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5"
             />
-            Sign Up with Google
+            {t("signUp.google")}
           </button>
 
           <p className="mt-4 text-center text-[12px] text-[#333333]">
-            Already have an account?
+            {t("signUp.haveAccount")}{" "}
             <button
               type="button"
               onClick={onLoginClick}
               className="font-semibold text-[#FA8B02] cursor-pointer"
             >
-              Log In
+              {t("signUp.loginLink")}
             </button>
           </p>
         </div>

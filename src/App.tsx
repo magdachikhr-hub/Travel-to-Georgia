@@ -14,9 +14,14 @@ import Profile from "./pages/Profile.tsx";
 import { LANGUAGES } from "./i18n";
 import LangLayout from "./components/common/LangLayout.tsx";
 import LangRedirect from "./components/common/LangRedirect.tsx";
+import AdminRoute from "./components/auth/AdminRoute";
+import Admin from "./components/admin/Admin.tsx";
 
 const pages = (
   <>
+    <Route element={<AdminRoute />}>
+      <Route path="admin" element={<Admin />} />
+    </Route>
     <Route index element={<Home></Home>}></Route>
     <Route path="about-us" element={<AboutUs></AboutUs>}></Route>
     <Route path="tour-packages" element={<TourPackages></TourPackages>}></Route>

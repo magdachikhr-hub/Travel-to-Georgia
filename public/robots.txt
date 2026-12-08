@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /*/admin
+Disallow: /*/profile
+Disallow: /*/my-tickets
+
+Sitemap: https://travel-to-georgia-ten.vercel.app/sitemap.xml

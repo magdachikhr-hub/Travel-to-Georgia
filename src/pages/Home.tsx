@@ -4,11 +4,11 @@ import InfoSection from "../components/InfoSection";
 import Services from "../components/Services";
 import FAQ from "../components/FAQ";
 import Reviews from "../components/Reviews";
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import useLocalizedNavigate from "../hooks/useLocalizedNavigate";
 
 function Home() {
-  const navigate = useNavigate();
+  const navigate = useLocalizedNavigate();
   const { t } = useTranslation();
 
   return (
